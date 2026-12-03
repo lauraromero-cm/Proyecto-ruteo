@@ -97,7 +97,7 @@ def main():
     # Si estamos en modo --sin-docker (ej. dentro del contenedor etl):
     env = os.environ.copy()
     env.setdefault("DB_HOST", "db" if os.path.exists("/.dockerenv") else "localhost")
-    env.setdefault("DB_PORT", "5432")
+    env.setdefault("DB_PORT", "5432" if os.path.exists("/.dockerenv") else "5433")
     env.setdefault("DB_NAME", "ruteo_drones")
     env.setdefault("DB_USER", "ruteo")
     env.setdefault("DB_PASSWORD", "ruteo")

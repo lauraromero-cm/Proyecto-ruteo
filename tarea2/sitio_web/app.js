@@ -151,7 +151,9 @@ function poblarSelectoresDinamicos(origenes, sismos) {
   });
 
   selDestino.addEventListener("change", (e) => {
+    destinoActivo = e.target.value;
     actualizarRuta(selOrigen.value, e.target.value);
+    sincronizarFlotaConDestino();
   });
 }
 
@@ -200,7 +202,11 @@ function poblarSelectoresEstaticos(data) {
   selDestino.appendChild(optgroupFocos);
 
   selOrigen.addEventListener("change", (e) => actualizarRuta(e.target.value, selDestino.value));
-  selDestino.addEventListener("change", (e) => actualizarRuta(selOrigen.value, e.target.value));
+  selDestino.addEventListener("change", (e) => {
+    destinoActivo = e.target.value;
+    actualizarRuta(selOrigen.value, e.target.value);
+    sincronizarFlotaConDestino();
+  });
 }
 
 // Búsqueda inteligente de cuarteles
@@ -322,11 +328,12 @@ function renderizarRuta(rutaData) {
     capasRutas.resiliente.addLayer(r2);
   }
 
-  // 3. Ruta Programación Lineal (Simplex)
+  // 3. Ruta Programación Lineal (CPLEX)
   if (rutaData.optimizacion_lp && rutaData.optimizacion_lp.geom) {
+    const solverName = rutaData.optimizacion_lp.simplex?.solver ?? "CPLEX";
     const lp = L.geoJSON(rutaData.optimizacion_lp.geom, {
       style: { color: "#9b59b6", weight: 4.5, opacity: 0.85, dashArray: "8, 4" },
-    }).bindPopup(`<b>Programación Lineal — Simplex</b><br>Distancia: ${Math.round(rutaData.optimizacion_lp.distancia_m)} m<br>Tramos: ${rutaData.optimizacion_lp.tramos}<br>Iteraciones Simplex: ${rutaData.optimizacion_lp.simplex?.iteraciones_simplex ?? "—"}<br>Variables/restricciones: ${rutaData.optimizacion_lp.simplex?.variables ?? "—"} / ${rutaData.optimizacion_lp.simplex?.restricciones ?? "—"}<br><i>mín costo s.a. conservación de flujo</i>`);
+    }).bindPopup(`<b>Programación Lineal — ${solverName}</b><br>Distancia: ${Math.round(rutaData.optimizacion_lp.distancia_m)} m<br>Tramos: ${rutaData.optimizacion_lp.tramos}<br>Iteraciones Simplex: ${rutaData.optimizacion_lp.simplex?.iteraciones_simplex ?? "—"}<br>Variables/restricciones: ${rutaData.optimizacion_lp.simplex?.variables ?? "—"} / ${rutaData.optimizacion_lp.simplex?.restricciones ?? "—"}<br><i>mín costo s.a. conservación de flujo (${solverName})</i>`);
     capasRutas.optimizacion_lp.addLayer(lp);
   }
 
@@ -381,21 +388,21 @@ function renderizarRuta(rutaData) {
     document.getElementById("m-riesgo-dijkstra").innerText = `${m.dijkstra.aristas_con_riesgo}`;
     document.getElementById("m-resil-dijkstra").innerText = `${m.dijkstra.resiliencia_score}%`;
     document.getElementById("m-time-dijkstra").innerText = `${m.dijkstra.tiempo_ms || "—"}`;
-    document.getElementById("m-sim-dijkstra").innerText = sim.dijkstra ? `${sim.dijkstra.tasa_supervivencia}%` : "—";
+    document.getElementById("m-sim-dijkstra").innerText = m.dijkstra.supervivencia_analitica !== undefined ? `${m.dijkstra.supervivencia_analitica}%` : "—";
   }
   if (m.resiliente) {
     document.getElementById("m-dist-resil").innerText = `${m.resiliente.distancia_promedio_km}`;
     document.getElementById("m-riesgo-resil").innerText = `${m.resiliente.aristas_con_riesgo}`;
     document.getElementById("m-resil-resil").innerText = `${m.resiliente.resiliencia_score}%`;
     document.getElementById("m-time-resil").innerText = `${m.resiliente.tiempo_ms || "—"}`;
-    document.getElementById("m-sim-resil").innerText = sim.resiliente ? `${sim.resiliente.tasa_supervivencia}%` : "—";
+    document.getElementById("m-sim-resil").innerText = m.resiliente.supervivencia_analitica !== undefined ? `${m.resiliente.supervivencia_analitica}%` : "—";
   }
   if (m.optimizacion_lp && m.optimizacion_lp.resiliencia_score !== undefined) {
     document.getElementById("m-dist-lp").innerText = `${m.optimizacion_lp.distancia_promedio_km || "—"}`;
     document.getElementById("m-riesgo-lp").innerText = `${m.optimizacion_lp.aristas_con_riesgo ?? "—"}`;
     document.getElementById("m-resil-lp").innerText = `${m.optimizacion_lp.resiliencia_score}%`;
     document.getElementById("m-time-lp").innerText = `${m.optimizacion_lp.tiempo_ms || "—"}`;
-    document.getElementById("m-sim-lp").innerText = sim.optimizacion_lp ? `${sim.optimizacion_lp.tasa_supervivencia}%` : "—";
+    document.getElementById("m-sim-lp").innerText = m.optimizacion_lp.supervivencia_analitica !== undefined ? `${m.optimizacion_lp.supervivencia_analitica}%` : "—";
   } else {
     ["m-dist-lp","m-riesgo-lp","m-resil-lp","m-time-lp","m-sim-lp"].forEach(id => { document.getElementById(id).innerText = "—"; });
   }
@@ -404,13 +411,13 @@ function renderizarRuta(rutaData) {
     document.getElementById("m-riesgo-aco").innerText = `${m.aco.aristas_con_riesgo ?? "—"}`;
     document.getElementById("m-resil-aco").innerText = `${m.aco.resiliencia_score}%`;
     document.getElementById("m-time-aco").innerText = `${m.aco.tiempo_ms || "—"}`;
-    document.getElementById("m-sim-aco").innerText = sim.aco ? `${sim.aco.tasa_supervivencia}%` : "—";
+    document.getElementById("m-sim-aco").innerText = m.aco.supervivencia_analitica !== undefined ? `${m.aco.supervivencia_analitica}%` : "—";
   } else {
     ["m-dist-aco","m-riesgo-aco","m-resil-aco","m-time-aco","m-sim-aco"].forEach(id => { document.getElementById(id).innerText = "—"; });
   }
 
   // Leyenda: algoritmo + tiempo de cómputo + resiliencia (punto 8)
-  [["dijkstra","dijkstra","Dijkstra (distancia)"],["resil","resiliente","pgr_dijkstra multi-amenaza"],["lp","optimizacion_lp","Simplex (PL)"],["aco","aco","Ant Colony"]].forEach(([id,k,nom]) => {
+  [["dijkstra","dijkstra","Dijkstra (distancia)"],["resil","resiliente","pgr_dijkstra multi-amenaza"],["lp","optimizacion_lp","CPLEX (PL)"],["aco","aco","Ant Colony"]].forEach(([id,k,nom]) => {
     const el = document.getElementById("leg-" + id);
     const t = m[k];
     el.innerText = t && t.resiliencia_score !== undefined ? `${nom} · ${t.tiempo_ms} ms · resiliencia ${t.resiliencia_score}%` : `${nom} · sin ruta`;
@@ -420,7 +427,7 @@ function renderizarRuta(rutaData) {
   const tecnicas = [
     { nombre: "Dijkstra", score: m.dijkstra?.resiliencia_score ?? null },
     { nombre: "Resiliente", score: m.resiliente?.resiliencia_score ?? null },
-    { nombre: "LP Simplex", score: m.optimizacion_lp?.resiliencia_score ?? null },
+    { nombre: "LP CPLEX", score: m.optimizacion_lp?.resiliencia_score ?? null },
     { nombre: "ACO", score: m.aco?.resiliencia_score ?? null },
   ].filter(t => t.score !== null);
   const badge = document.getElementById("badge-diferencial");
@@ -629,13 +636,41 @@ if (rngViento) {
 // Despliegue de flota completa ante un sismo (/api/despliegue_sismo)
 const COLORES_FLOTA = ["#e6194b", "#3cb44b", "#4363d8", "#f58231", "#911eb4", "#008080", "#9a6324", "#800000", "#808000", "#000075", "#f032e6", "#469990"];
 
+// Fix: en Linux algunos navegadores recortan el popup del <select> por overflow del panel
+(function() {
+  const sel = document.getElementById("sel-flota-sismo");
+  const panel = document.querySelector(".panel");
+  if (!sel || !panel) return;
+  sel.addEventListener("mousedown", () => { panel.style.overflow = "visible"; });
+  sel.addEventListener("change", () => { panel.style.overflow = ""; });
+  sel.addEventListener("blur", () => { panel.style.overflow = ""; });
+})();
+
+let listaFlotaSismos = [];
 fetch("/api/despliegue_sismos")
   .then((r) => r.json())
   .then((lista) => {
+    listaFlotaSismos = lista;
     const sel = document.getElementById("sel-flota-sismo");
-    sel.innerHTML = lista.map((s) => `<option value="${s.id}">M${s.magnitud} - ${s.lugar} (zona ${s.radio_km} km)</option>`).join("");
+    sel.innerHTML = lista
+      .sort((a, b) => b.manzanas - a.manzanas || b.magnitud - a.magnitud)
+      .map((s) => `<option value="${s.id}"${s.manzanas === 0 ? ' disabled' : ''}>M${s.magnitud} - ${s.lugar} (${s.manzanas > 0 ? s.manzanas + ' manzanas' : 'sin cobertura urbana'})</option>`)
+      .join("");
+    sincronizarFlotaConDestino();
   })
   .catch(() => (document.getElementById("sel-flota-sismo").innerHTML = "<option value=''>No disponible</option>"));
+
+function sincronizarFlotaConDestino() {
+  const sel = document.getElementById("sel-flota-sismo");
+  if (!sel || listaFlotaSismos.length === 0) return;
+  if (destinoActivo && destinoActivo.startsWith("sismo_")) {
+    const idSismo = destinoActivo.replace("sismo_", "");
+    const opts = sel.options;
+    for (let i = 0; i < opts.length; i++) {
+      if (opts[i].value === idSismo) { sel.selectedIndex = i; return; }
+    }
+  }
+}
 
 document.getElementById("btn-flota-limpiar")?.addEventListener("click", () => {
   capaFlota.clearLayers();
@@ -698,7 +733,7 @@ document.getElementById("btn-sim").addEventListener("click", () => {
   if (!ultimoResultado) return;
   capaFallas.clearLayers();
   const colores = { dijkstra: "#e74c3c", resiliente: "#2980b9", optimizacion_lp: "#9b59b6", aco: "#16a085" };
-  const nombres = { dijkstra: "Dijkstra", resiliente: "Resiliente", optimizacion_lp: "LP Simplex", aco: "ACO" };
+  const nombres = { dijkstra: "Dijkstra", resiliente: "Resiliente", optimizacion_lp: "LP CPLEX", aco: "ACO" };
   const etiquetaAm = { tendido: "línea de tendido", ignicion: "zona de ignición", areas_protegidas: "área protegida", firms: "foco FIRMS", viento: "viento", sismo_edificacion: "manzana con edificación antigua" };
 
   // Un solo escenario: cada evento de amenaza (zona compartida o arista) se sortea una vez

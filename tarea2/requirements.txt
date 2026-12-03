@@ -3,3 +3,4 @@ psycopg2-binary
 shapely
 geopandas
 PuLP==2.9.0
+cplex==22.2.0.1

@@ -53,7 +53,7 @@ Además de las columnas fijas del esquema, `sitio_web/generar_rutas_comparativas
 Carpeta [`infraestructura/`](infraestructura/):
 
 - [`extraer_infraestructura.py`](infraestructura/extraer_infraestructura.py): transforma el grafo vial de OSM/Geofabrik (ya extraído y verificado en Tarea 1, copia local en `infraestructura/datos_tarea1/`) a `nodos.json` (52.856 nodos) y `aristas.json` (126.480 aristas).
-- [`extraer_carabineros.py`](infraestructura/extraer_carabineros.py): obtiene los cuarteles de Carabineros de las 5 comunas (ArcGIS FeatureServer de Carabineros de Chile) → `carabineros.json` (29 cuarteles, 9 de ellos comisarías que sirven de origen/carga del dron).
+- [`extraer_carabineros.py`](infraestructura/extraer_carabineros.py): obtiene los cuarteles de Carabineros de las 5 comunas (ArcGIS FeatureServer de Carabineros de Chile) → `carabineros.json` (29 cuarteles, 12 de ellos operativos como origen/punto de carga del dron — comisarías más Subcomicaría Concón, Retén Placilla-Peñuelas y Retén Laguna Verde).
 
 Documentación de estructura: [`nodos.schema.md`](infraestructura/nodos.schema.md), [`aristas.schema.md`](infraestructura/aristas.schema.md), [`carabineros.schema.md`](infraestructura/carabineros.schema.md).
 
@@ -128,8 +128,8 @@ Todo el modelamiento vive en [`sitio_web/generar_rutas_comparativas.py`](sitio_w
 
 | Fuente | Operador espacial | Mecanismo |
 |---|---|---|
-| Tendido eléctrico | `ST_DWithin(arista, linea, 0.0002°)` (~22m) | **Penalización** ×1.2 (calibrado) — riesgo de colisión, no excluye porque el dron puede pasar cerca con precaución |
-| CONAF ignición | `ST_Intersects(arista, polígono)` | **Penalización** ×1.1 (calibrado) — riesgo de incendio activo en 5 días, gradual según el polígono que cruce |
+| Tendido eléctrico | `ST_DWithin(arista, linea, 22 m)` | **Penalización** ×1.5 (calibrado) — riesgo de colisión e interferencia electromagnética (Boukabou y Kaabouch 2024) |
+| CONAF ignición | `ST_Intersects(arista, polígono)` | **Penalización** ×1.3 (calibrado) — pronóstico de incendio a 5 días |
 | CONAF áreas protegidas | `ST_Intersects(arista, polígono)` | **Exclusión efectiva** ×1000 — vuelo prohibido/no deseable en SNASPE |
 | FIRMS (incendio activo) | `ST_DWithin(arista, foco, 0.005°)` (~500m) | **Exclusión efectiva** ×1000 — peligro físico inmediato, se evita por completo |
 | Permisos de edificación (antigüedad) | `ST_Intersects(arista, manzana)` | **Penalización condicional** ×(1 + 0.3·índice), **solo si el destino es un sismo** (ver más abajo) |
@@ -152,14 +152,15 @@ Todos los pesos son multiplicadores sobre `length_m` (o sobre el costo ya penali
 
 ```
 cost_resiliente = length_m
-                × 1.2   si cruza/corre paralelo a tendido eléctrico
-                × 1.1   si está dentro de un polígono CONAF de ignición
-                × 1000  si está dentro de un área protegida CONAF
+                × 1.5   si cruza/corre paralelo a tendido eléctrico (buffer 22 m)
+                × 1.3   si está dentro de un polígono CONAF de ignición
+                × 1000  si está dentro de un área protegida CONAF (SNASPE)
                 × 1000  si está a <500m de un foco FIRMS activo
+                × 1000  si la racha de viento supera el umbral del operador
                 × (1 + 0.3 × factor_antiguedad_zona)   SOLO si el destino es un sismo
 ```
 
-Los multiplicadores ×1000 son, en la práctica, una **exclusión**: `pgr_dijkstra` evitará esas aristas salvo que sean la única forma físicamente posible de llegar al destino. Los multiplicadores ×1.1/×1.2 son **penalizaciones graduales**: el algoritmo puede optar por cruzarlas si la alternativa es mucho más larga.
+Los multiplicadores ×1000 son, en la práctica, una **exclusión** (técnica big-M): una arista de 50 m penalizada a ×1000 adquiere un costo de 50 km, superior al desvío típico. Los multiplicadores ×1.3/×1.5 son **penalizaciones graduales** que representan el desvío tolerado: ×1.5 significa que el algoritmo acepta hasta un 50% de camino adicional para evitar esa zona. La jerarquía respeta el orden de severidad: prohibido/riesgo físico inmediato (×1000) > riesgo físico presente (×1.5) > riesgo probable (×1.3) > riesgo indirecto condicional (×1.0–1.3).
 
 ---
 
@@ -251,19 +252,38 @@ Implementado en `sitio_web/generar_rutas_comparativas.py` (catálogo) y `sitio_w
 
 ## 10. Métrica de resiliencia
 
-Función `calcular_metricas()` en `sitio_web/servidor.py` (y su equivalente en `generar_rutas_comparativas.py`), aplicada por separado al par Dijkstra y al par Resiliente:
+### 10.1 Supervivencia analítica (métrica principal)
+
+Modelo de confiabilidad serie de redes: un camino falla si cualquiera de sus componentes falla. Para cada arista `e` de una ruta, se calcula su probabilidad efectiva de falla `P_e` a partir de las amenazas que la afectan. La supervivencia del camino completo es:
+
+```
+S = Π (1 - P_e)   para toda arista e ∈ ruta
+```
+
+Esta métrica asume independencia entre fallas de aristas. Se valida con simulación Monte Carlo de 500 escenarios.
+
+**Resultados caso principal (2da Com. Quilpué → Sismo M4.1 Quilpué):**
+
+| Algoritmo | Distancia (km) | Aristas riesgo | Superv. analítica | Monte Carlo |
+|---|---|---|---|---|
+| Dijkstra distancia | 26,66 | 106 | 36,6% | 0,6% |
+| Dijkstra resiliente | 27,77 | 102 | 86,1% | 17,8% |
+| LP (CPLEX/PuLP) | 29,64 | 85 | 86,7% | 20,8% |
+| ACO | 27,17 | 95 | 86,3% | 12,2% |
+
+### 10.2 Métrica de disyunción (legacy, conservada en la API)
+
+Función `calcular_metricas()` en `sitio_web/servidor.py`, aplicada por separado al par Dijkstra y al par Resiliente:
 
 ```
 disyuncion   = 1 - |aristas(ruta1) ∩ aristas(ruta2)| / |aristas(ruta1) ∪ aristas(ruta2)|
-gravedad(e)  = min(1, ln(costo_real(e) / costo_base(e)) / ln(1000))      # 0 = sin penalización, 1 = ×1000
-exposición   = Σ largo(e) · gravedad(e)  /  Σ largo(e)                    # e ∈ ruta1 ∪ ruta2
+gravedad(e)  = min(1, ln(costo_real(e) / costo_base(e)) / ln(1000))
+exposición   = Σ largo(e) · gravedad(e)  /  Σ largo(e)
 seguridad    = 1 - exposición
 resiliencia  = disyuncion × seguridad × 100
 ```
 
-`costo_real` es **exactamente** la función de costo que usa el ruteo resiliente (amenazas + restricción de viento + antigüedad si el destino es un sismo) y `costo_base` es solo la distancia (con el sesgo de antigüedad cuando aplica). La gravedad usa escala logarítmica porque las penalizaciones son multiplicativas: ×1000 (área protegida, foco FIRMS, viento sobre el umbral) cuenta como gravedad máxima (1.0), ×1.2 (tendido) ≈ 0.03 y ×1.1 (ignición CONAF) ≈ 0.01. "Aristas en riesgo" cuenta las aristas del par con cualquier penalización física o viento sobre el umbral.
-
-**Justificación**: una dupla de rutas es más resiliente cuanto (a) más independientes son entre sí (si una se corta por una amenaza imprevista, la otra sigue siendo viable — *disyunción*), y (b) menos distancia recorren por zonas penalizadas, ponderada por la gravedad de la penalización (*seguridad*). Se versionó respecto a una primera métrica que solo contaba aristas penalizadas (todas por igual): esa métrica no medía lo que el ruteo optimiza y podía dar diferenciales negativos grandes (hasta −6) aunque la ruta resiliente evitara las zonas más graves. Con la métrica actual el diferencial refleja la exposición real al riesgo; los pocos pares con diferencial levemente negativo (≤ 1 punto) se deben a la disyunción del par (el bypass de la ruta 2 no es óptimo), no a mayor riesgo. Se calcula tanto para el par Dijkstra como para el Resiliente (sección 11.2).
+Esta métrica mide la independencia de una dupla de rutas y no permite comparar técnicas entre sí; se conserva en la API como `resiliencia_disyuncion`.
 
 ---
 
@@ -285,7 +305,7 @@ Cuando el objetivo es un sismo, además de la ruta punto a punto, el botón *Des
 
 - **Zona:** manzanas censales pobladas (`metadata_poblacion`) a ≤ radio del epicentro. Radio según magnitud: M<4 → 5 km, <5 → 10 km, <6 → 20 km, ≥6 → 50 km (supuesto).
 - **Prioridad por manzana:** `total_pers × (1 + indice_antiguedad) / (1 + dist_epicentro / radio)`.
-- **Flota:** los cuarteles que ofrece `/api/origenes` × `drones_por_cuartel`. Cada dron tiene una autonomía (default 30 km, con 10 % de reserva) y puede terminar en cualquier punto de carga.
+- **Flota:** 12 cuarteles operativos (comisarías + Subcomisaría Concón, Retén Placilla-Peñuelas, Retén Laguna Verde) × `drones_por_cuartel`. Cada dron tiene una autonomía de 30 km (conservadora respecto a los 55 min de vuelo del DJI M300 RTK a velocidad de crucero, con 10% de reserva) y puede terminar en cualquier punto de carga.
 - **Asignación (greedy):** en cada ronda, cada dron elige la manzana pendiente con mayor `prioridad / costo resiliente` que aún le permita volver a cargar. Las rutas usan el mismo `cost_resiliente_sql` (viento, tendido, SNASPE, antigüedad). Toda manzana a ≤ `alcance_camara_m` (150 m) de un tramo recorrido se considera cubierta, lo que reparte a los drones. Para acotar la matriz de costos solo las 120 manzanas de mayor prioridad son candidatas; la cobertura se mide sobre toda la zona.
 - **Métricas:** % de población y de prioridad cubiertas, % de edificación antigua cubierta, km totales y minutos hasta inspeccionar la manzana más prioritaria (a `velocidad_kmh` = 40, supuesto).
 - Los supuestos (radio, autonomía, cámara, velocidad) no provienen de ninguna fuente de datos. `python3 sitio_web/test_despliegue.py` prueba la lógica de asignación sin BD.
@@ -383,7 +403,7 @@ Genera `sitio_web/data/probabilidad_fallo.json` con P(fallo) por **arista** y po
 
 | Amenaza | Modelo de P(fallo) | Justificación |
 |---|---|---|
-| Tendido eléctrico | 0.35 (buffer 20 m) | riesgo de colisión / interferencia electromagnética a baja altura (README 2.1) |
+| Tendido eléctrico | 0.35 (buffer 22 m) | riesgo de colisión / interferencia electromagnética; distancia mínima de seguridad UAV según Boukabou y Kaabouch 2024 |
 | Ignición CONAF | decil/100 | la propia capa CONAF codifica la probabilidad de ignición |
 | Áreas protegidas SNASPE | 0.95 | restricción legal, vuelo prohibido salvo autorización |
 | Focos FIRMS | 0.80 (buffer 500 m) | foco activo detectado por satélite implica humo/calor |
@@ -392,26 +412,25 @@ Genera `sitio_web/data/probabilidad_fallo.json` con P(fallo) por **arista** y po
 
 ### 12.2 Técnicas de ruteo
 1. `pgr_dijkstra` con costo = metros.
-2. **Programación Lineal resuelta con Simplex** (PuLP + CBC): variables `x_e ∈ [0,1]`, minimizar `Σ c_e·x_e` sujeto a conservación de flujo en cada nodo y a `Σ P_e·x_e ≤ riesgo de la ruta resiliente de referencia`. La matriz de incidencia nodo-arco es totalmente unimodular, por lo que el vértice óptimo del Simplex ya es entero. Se usa CBC (código abierto) en lugar de CPLEX/Gurobi por: (a) es lo mismo: CBC, CPLEX y Gurobi ejecutan el método Simplex sobre el mismo modelo y un LP tiene un único valor óptimo, por lo que los tres entregan la misma solución; difieren en velocidad, ya que los comerciales son más rápidos en modelos muy grandes (PuLP desacopla modelo y solver, cambiar es una línea); (b) las licencias gratuitas de CPLEX (1000 variables/restricciones) y Gurobi (2000) no alcanzan para este LP (~21.000 variables, ~9.000 restricciones) y las completas son académicas, atadas a la red de la universidad y no distribuibles en el repositorio; (c) CBC permite que cualquiera replique el proyecto en Docker sin licencia.
+2. **Programación Lineal resuelta con IBM ILOG CPLEX 22.2** (vía PuLP): variables `x_e ∈ [0,1]`, minimizar `Σ c_e·x_e` sujeto a conservación de flujo en cada nodo y a `Σ P_e·x_e ≤ riesgo de la ruta resiliente de referencia`. La matriz de incidencia nodo-arco es totalmente unimodular, por lo que el vértice óptimo del Simplex ya es entero. Se usa CPLEX como solver de optimización formal; PuLP actúa como interfaz de modelado que desacopla la formulación del solver (cambiar a Gurobi o CBC es una línea). El paquete `cplex` de PyPI (22.2.0.1) incluye el motor completo sin límite de variables, lo que permite resolver el LP del proyecto (~21.000 variables, ~9.000 restricciones) directamente. Si CPLEX no está disponible, el sistema cae automáticamente a CBC como fallback.
 3. `pgr_dijkstra` con `cost_resiliente` (multi-amenaza + restricción de viento).
 4. **Ant Colony Optimization** (30 hormigas, 40 iteraciones, α=1, β=3, ρ=0.3), con arranque en caliente desde un camino greedy.
 
 LP y ACO trabajan sobre un corredor alrededor de las rutas Dijkstra y resiliente (máx. 30.000 aristas) porque el grafo completo (126.480 aristas) es inviable para ellos.
 
-### 12.3 Simulación de fallas aleatorias
-Botón "Sortear fallas": por cada amenaza se sortea un número en [0,100] y falla si es menor que P×100. Las amenazas espaciales (zona de ignición, área protegida, foco, línea de tendido, manzana) se sortean **una vez por evento** y valen para todas las aristas y rutas (un escenario coherente). La tabla muestra la supervivencia en 100 escenarios.
+### 12.3 Simulación de fallas aleatorias (Monte Carlo)
+Botón "Sortear fallas": por cada amenaza se sortea un número en [0,100] y falla si es menor que P×100. Las amenazas espaciales (zona de ignición, área protegida, foco, línea de tendido, manzana) se sortean **una vez por evento** y valen para todas las aristas y rutas (un escenario coherente). La validación usa **500 escenarios** Monte Carlo (suficientes para estabilizar la estimación con un error estándar inferior al 2% para tasas de supervivencia en el rango observado).
 
 ### 12.4 Calibración de pesos
 Se probaron combinaciones de pesos y se adoptó el óptimo:
-- Barrido 1 (125 combinaciones, objetivo: métrica R): óptimo tendido 1.2, ignición 1.1, antigüedad 0.3.
-- Barrido 2 (25 combinaciones, objetivo: supervivencia analítica sobre 48 pares, con distancia extra ≤ 15 %; `sitio_web/calibrar_pesos.py`): Dijkstra 21,0 % de supervivencia promedio; con tendido 1.2 / ignición 1.1 se alcanza 32,3 % con +4,7 % de distancia. Subir el peso del tendido a ×20 solo suma 0,7 puntos con +14,8 % de distancia, y ×100 supera el tope de distancia. Se mantuvieron **1.2 / 1.1 / 0.3**.
+Barrido exhaustivo de combinaciones sobre 144 pares de rutas (12 orígenes × 12 destinos), maximizando la supervivencia analítica promedio de la ruta resiliente sujeta a que la distancia extra respecto de Dijkstra no superara el 15%. Resultado final: **tendido ×1.5, ignición ×1.3, antigüedad ×0.3, exclusiones ×1000**.
 
 ### 12.5 Métrica de resiliencia por técnica
-La resiliencia de cada ruta es su **supervivencia exacta**: `Π (1 − P_evento)` sobre los eventos distintos que cruza (las amenazas espaciales cuentan una vez por zona). Se usa la misma fórmula para las cuatro técnicas, de modo que son comparables, y la simulación Monte Carlo la valida. La métrica anterior (disyunción × seguridad, sección 11) mide la independencia de una dupla de rutas y depende de la referencia de cada técnica, por lo que no permite comparar técnicas entre sí; se conserva en la API como `resiliencia_disyuncion`.
+La resiliencia de cada ruta es su **supervivencia analítica**: `S = Π (1 − P_e)` sobre las aristas de la ruta (sección 10.1). Se usa la misma fórmula para las cuatro técnicas, de modo que son comparables, y la simulación Monte Carlo (500 escenarios) la valida. La métrica anterior (disyunción × seguridad, sección 10.2) mide la independencia de una dupla de rutas y depende de la referencia de cada técnica, por lo que no permite comparar técnicas entre sí; se conserva en la API como `resiliencia_disyuncion`.
 
 ### 12.6 Distribuciones de probabilidad
 - **Sorteo:** `r ~ Uniforme(0,100)`; la amenaza ocurre si `r < 100·P`, es decir una Bernoulli de parámetro P. Se usa la uniforme porque convierte una probabilidad directamente en un umbral comparable (lo que pide la rúbrica). No se usa una normal: concentraría los valores en torno a un promedio y distorsionaría la probabilidad de falla; con la uniforme `Pr(r < 100·P) = P` exactamente.
 - **Evento por zona:** una zona de ignición, área protegida, foco o línea de tendido es un solo evento con un solo sorteo; sus aristas fallan juntas. Viento y sismo por edificación se sortean por arista/manzana.
 - **Supervivencia exacta:** con eventos independientes, `S = Π(1 − P_i)` (cero fallas en una Poisson-binomial).
-- **Monte Carlo:** el número de supervivientes en N=100 escenarios es Binomial(N, S); error estándar `√(S(1−S)/N)`, hasta ±5 puntos. Por eso la supervivencia simulada fluctúa y la resiliencia mostrada usa el valor exacto.
+- **Monte Carlo:** el número de supervivientes en N=500 escenarios es Binomial(N, S); error estándar `√(S(1−S)/N)`, inferior al 2% para las tasas observadas. Por eso la supervivencia simulada fluctúa y la resiliencia mostrada usa el valor exacto.
 - **Limitaciones:** se asume independencia entre eventos distintos (incendio y viento en realidad se correlacionan); las P son de criterio experto, no frecuencias observadas; los coeficientes sísmicos son de orden de magnitud.

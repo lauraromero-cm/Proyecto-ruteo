@@ -429,6 +429,12 @@ if os.path.exists(_prob_path):
         PROB_FALLO = {int(k): v for k, v in _pdata.get("aristas", {}).items()}
         ZONAS = {int(k): v for k, v in _pdata.get("zonas", {}).items()}
     print(f"OK: Probabilidades de fallo cargadas — {len(PROB_FALLO)} aristas")
+
+# Precomputar tamaño de cada zona (aristas por (amenaza, zona_id))
+ZONA_SIZE = {}
+for _eid, _zmap in ZONAS.items():
+    for _am, _zid in _zmap.items():
+        ZONA_SIZE[(_am, _zid)] = ZONA_SIZE.get((_am, _zid), 0) + 1
 else:
     print(f"AVISO: {_prob_path} no encontrado. Ejecutar generar_probabilidad_fallo.py primero.")
 
@@ -459,14 +465,33 @@ def _subgrafo_acotado(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=None, 
     return rows[:max_edges]
 
 
-def ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=None, riesgo_max=None, fs=None):
-    """Camino más corto como Programación Lineal resuelta con Simplex (PuLP + CBC/Clp).
-    Formulación: min Σ c_e·x_e  s.a. conservación de flujo en cada nodo.
-    La matriz de incidencia nodo-arco es totalmente unimodular, por lo que el
-    vértice óptimo que entrega el Simplex ya es entero (x_e ∈ {0,1}).
+CPLEX_PATH = os.getenv("CPLEX_PATH", "/home/kali/cplex/cplex/bin/x86-64_linux/cplex")
+
+def _get_cplex_solver(log_path):
+    """Selecciona solver CPLEX (binario completo primero, luego API Python); fallback a CBC."""
+    try:
+        s = pulp.CPLEX_CMD(path=CPLEX_PATH, msg=True, timeLimit=15, logPath=log_path)
+        if s.available():
+            return s, "CPLEX"
+    except Exception:
+        pass
+    try:
+        s = pulp.CPLEX_PY(msg=True, timeLimit=15)
+        if s.available():
+            return s, "CPLEX"
+    except Exception:
+        pass
+    return pulp.PULP_CBC_CMD(msg=True, timeLimit=15, logPath=log_path), "CBC"
+
+def ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=None, riesgo_max=None, fs=None, dist_ref=None):
+    """Ruta de mínimo riesgo acumulado con presupuesto de distancia, resuelta con CPLEX.
+    Formulación: min Σ p_e·x_e  s.a. conservación de flujo, Σ len_e·x_e ≤ α·dist_ref.
+    El factor α=1.35 permite hasta 35 % más distancia que Dijkstra a cambio de menos riesgo.
     Devuelve (aristas, info) con info = iteraciones Simplex, objetivo, tamaño del LP."""
     if pulp is None:
         return [], {}
+
+    ALPHA = 1.35
 
     edges = _subgrafo_acotado(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref)
     if not edges:
@@ -482,13 +507,19 @@ def ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=Non
     if o_nodo not in nodos_set or d_nodo not in nodos_set:
         return [], {}
 
-    prob_lp = pulp.LpProblem("shortest_path_resiliente", pulp.LpMinimize)
+    cur.execute(
+        "SELECT id, length_m FROM infraestructura_aristas WHERE id = ANY(%s)",
+        (list(edge_map.keys()),),
+    )
+    length_map = {r[0]: float(r[1]) for r in cur.fetchall()}
+
+    prob_lp = pulp.LpProblem("min_risk_path", pulp.LpMinimize)
 
     x = {}
     for eid in edge_map:
         x[eid] = pulp.LpVariable(f"x_{eid}", lowBound=0, upBound=1, cat="Continuous")
 
-    prob_lp += pulp.lpSum(edge_map[eid][2] * x[eid] for eid in edge_map)
+    prob_lp += pulp.lpSum(p_efectiva(eid, fs or {}) * x[eid] for eid in edge_map), "riesgo_total"
 
     out_edges = {}
     in_edges = {}
@@ -506,20 +537,28 @@ def ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=Non
         else:
             prob_lp += flow_out - flow_in == 0
 
-    # Restricción de riesgo: la probabilidad acumulada de fallo de la ruta no puede
-    # superar la de la mejor ruta de referencia (modelo de confiabilidad). Un tope fijo
-    # haría el LP infactible en rutas largas, donde la suma de P crece con la distancia.
-    if PROB_FALLO and riesgo_max is not None:
+    if dist_ref and dist_ref > 0:
         prob_lp += pulp.lpSum(
-            p_efectiva(eid, fs or {}) * x[eid]
-            for eid in edge_map
-        ) <= riesgo_max + 1e-6, "max_riesgo_acumulado"
+            length_map.get(eid, 0) * x[eid] for eid in edge_map
+        ) <= ALPHA * dist_ref, "presupuesto_distancia"
 
-    log_path = tempfile.mktemp(suffix=".cbc.log")
+    log_path = tempfile.mktemp(suffix=".cplex.log")
+    solver, solver_name = _get_cplex_solver(log_path)
     try:
-        prob_lp.solve(pulp.PULP_CBC_CMD(msg=True, timeLimit=15, logPath=log_path))
-        with open(log_path, encoding="utf-8", errors="ignore") as f:
-            log = f.read()
+        prob_lp.solve(solver)
+    except Exception as exc:
+        if solver_name == "CPLEX":
+            print(f"[LP] CPLEX falló ({exc}), reintentando con CBC...")
+            solver = pulp.PULP_CBC_CMD(msg=True, timeLimit=15, logPath=log_path)
+            solver_name = "CBC"
+            prob_lp.solve(solver)
+        else:
+            raise
+    try:
+        log = ""
+        if os.path.exists(log_path):
+            with open(log_path, encoding="utf-8", errors="ignore") as f:
+                log = f.read()
     finally:
         if os.path.exists(log_path):
             os.remove(log_path)
@@ -527,9 +566,19 @@ def ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=Non
     if prob_lp.status != 1:
         return [], {}
 
-    iters = re.findall(r"Optimal objective\s+\S+\s+-\s+(\d+)\s+iterations", log)
+    n_iters = None
+    if solver_name == "CPLEX":
+        try:
+            n_iters = prob_lp.solverModel.solution.progress.get_num_iterations()
+        except Exception:
+            iters_cplex = re.findall(r"Simplex iterations:\s*(\d+)", log)
+            n_iters = int(iters_cplex[-1]) if iters_cplex else None
+    else:
+        iters_cbc = re.findall(r"Optimal objective\s+\S+\s+-\s+(\d+)\s+iterations", log)
+        n_iters = int(iters_cbc[-1]) if iters_cbc else None
     info = {
-        "iteraciones_simplex": int(iters[-1]) if iters else None,
+        "solver": solver_name,
+        "iteraciones_simplex": n_iters,
         "objetivo": round(pulp.value(prob_lp.objective), 2),
         "variables": len(edge_map),
         "restricciones": len(prob_lp.constraints),
@@ -543,65 +592,73 @@ def ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=Non
 # METAHEURÍSTICA — Ant Colony Optimization (Point 6.4 rúbrica)
 # =====================================================================
 def ruta_aco(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref=None,
-             n_ants=30, n_iter=40, alpha=1.0, beta=3.0, rho=0.3, q=100.0):
-    """ACO para shortest path resiliente sobre subgrafo acotado."""
+             n_ants=30, n_iter=40, alpha=1.0, beta=3.0, rho=0.3, q=100.0, fs=None):
+    """ACO que minimiza riesgo acumulado (no solo distancia) sobre subgrafo acotado."""
     rows = _subgrafo_acotado(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_ref)
     if not rows:
         return [], 0.0
 
     adj = {}
     edge_cost = {}
+    edge_risk = {}
     for eid, src, tgt, cost in rows:
         c = max(float(cost), 0.01)
-        adj.setdefault(src, []).append((tgt, eid, c))
+        r = p_efectiva(eid, fs or {})
+        adj.setdefault(src, []).append((tgt, eid, c, r))
         edge_cost[eid] = c
+        edge_risk[eid] = r
 
     if o_nodo not in adj:
         return [], 0.0
 
-    # Heurística: distancia precomputada con Dijkstra (para guiar a las hormigas)
     dist_to_target = _dijkstra_dist(adj, d_nodo)
     if o_nodo not in dist_to_target:
         return [], 0.0
 
-    # Inicializar feromonas con el camino de Dijkstra para arranque en caliente
     pheromone = {eid: 1.0 for eid in edge_cost}
     dij_path = _greedy_path(adj, o_nodo, d_nodo, dist_to_target)
     if dij_path:
         for eid in dij_path:
             pheromone[eid] = 5.0
     best_path = dij_path
-    best_cost = sum(edge_cost.get(e, 0) for e in dij_path) if dij_path else float("inf")
+    best_score = _aco_score(dij_path, edge_cost, edge_risk) if dij_path else float("inf")
 
     for _it in range(n_iter):
         paths = []
         for _ant in range(n_ants):
             path, cost = _ant_walk(adj, o_nodo, d_nodo, pheromone, edge_cost,
-                                   dist_to_target, alpha, beta)
+                                   dist_to_target, alpha, beta, edge_risk=edge_risk)
             if path:
-                paths.append((path, cost))
-                if cost < best_cost:
-                    best_cost = cost
+                score = _aco_score(path, edge_cost, edge_risk)
+                paths.append((path, score))
+                if score < best_score:
+                    best_score = score
                     best_path = path
 
-        # Evaporación
         for eid in pheromone:
             pheromone[eid] *= (1 - rho)
 
-        # Depósito
-        for path, cost in paths:
-            deposit = q / cost if cost > 0 else q
+        for path, score in paths:
+            deposit = q / score if score > 0 else q
             for eid in path:
                 pheromone[eid] += deposit
 
-    return best_path or [], best_cost
+    return best_path or [], best_score
+
+
+def _aco_score(path, edge_cost, edge_risk, w_risk=5.0):
+    """Costo compuesto: distancia + w_risk * riesgo acumulado."""
+    if not path:
+        return float("inf")
+    return sum(edge_cost.get(e, 0) for e in path) + w_risk * sum(edge_risk.get(e, 0) for e in path)
 
 
 def _dijkstra_dist(adj, target):
     """BFS/Dijkstra inverso desde target para heurística ACO."""
     rev_adj = {}
     for src, neighbors in adj.items():
-        for tgt, eid, cost in neighbors:
+        for item in neighbors:
+            tgt, eid, cost = item[0], item[1], item[2]
             rev_adj.setdefault(tgt, []).append((src, cost))
 
     dist = {target: 0.0}
@@ -629,7 +686,8 @@ def _greedy_path(adj, origin, target, dist_to_target):
         neighbors = adj.get(current, [])
         best = None
         best_score = float("inf")
-        for tgt, eid, cost in neighbors:
+        for item in neighbors:
+            tgt, eid, cost = item[0], item[1], item[2]
             if tgt in visited:
                 continue
             d = dist_to_target.get(tgt, float("inf"))
@@ -646,8 +704,9 @@ def _greedy_path(adj, origin, target, dist_to_target):
 
 
 def _ant_walk(adj, origin, target, pheromone, edge_cost,
-              dist_to_target, alpha, beta, max_steps=1500):
-    """Una hormiga construye un camino de origin a target."""
+              dist_to_target, alpha, beta, max_steps=1500, edge_risk=None):
+    """Una hormiga construye un camino de origin a target, penalizando aristas riesgosas."""
+    edge_risk = edge_risk or {}
     current = origin
     visited = {current}
     path = []
@@ -660,16 +719,17 @@ def _ant_walk(adj, origin, target, pheromone, edge_cost,
         neighbors = adj.get(current, [])
         cur_dist = dist_to_target.get(current, 1.0)
         candidates = []
-        for tgt, eid, cost in neighbors:
+        for item in neighbors:
+            tgt, eid, cost = item[0], item[1], item[2]
             if tgt in visited:
                 continue
             if tgt not in dist_to_target:
                 continue
             tau = pheromone.get(eid, 1.0) ** alpha
             eta = (1.0 / max(cost, 0.01)) ** beta
-            # Bonus por acercarse al destino (normalizado respecto a distancia actual)
+            risk_penalty = 1.0 / (1.0 + 3.0 * edge_risk.get(eid, 0.0))
             progress = max(0.01, cur_dist - dist_to_target.get(tgt, cur_dist)) / max(cur_dist, 1.0) + 0.01
-            candidates.append((tgt, eid, cost, tau * eta * (progress ** 2)))
+            candidates.append((tgt, eid, cost, tau * eta * risk_penalty * (progress ** 2)))
 
         if not candidates:
             return None, 0.0
@@ -750,18 +810,26 @@ def p_efectiva(eid, fs):
 
 
 def supervivencia_exacta(route_edges, fs):
-    """Resiliencia de una ruta: P(ninguna amenaza ocurre en ella) = Π(1 - P_evento) sobre los
-    eventos DISTINTOS que cruza (zona de ignición, área protegida, foco, línea de tendido y manzana
-    cuentan una vez; viento por arista). Misma fórmula para las 4 técnicas, por lo que son comparables,
-    y es el valor al que converge la simulación Monte Carlo."""
-    eventos = {}
+    """Resiliencia ponderada por exposición: para cada zona, la probabilidad efectiva
+    se escala por la fracción de aristas de esa zona que la ruta cruza.
+    P_eff = 1 - (1 - P_zona)^(k/N), donde k = aristas de la ruta en la zona, N = total zona.
+    Rutas que cruzan menos aristas de una zona grande tienen menor riesgo efectivo."""
+    from collections import Counter
+    zona_hits = Counter()
+    eventos_p = {}
     for eid in route_edges or []:
         for am, p in probs_efectivas(eid, fs).items():
             zid = ZONAS.get(eid, {}).get(am)
-            eventos[(am, zid if zid is not None else ("e", eid))] = p
+            key = (am, zid if zid is not None else ("e", eid))
+            zona_hits[key] += 1
+            eventos_p[key] = p
     sv = 1.0
-    for p in eventos.values():
-        sv *= 1.0 - p
+    for key, p in eventos_p.items():
+        n_total = ZONA_SIZE.get(key, 1)
+        k = zona_hits[key]
+        frac = min(k / n_total, 1.0)
+        p_eff = 1.0 - (1.0 - p) ** frac
+        sv *= 1.0 - p_eff
     return sv
 
 
@@ -786,7 +854,7 @@ def _sortear_aristas(edge_ids, fs, eventos=None):
     return fallan
 
 
-def simular_fallas(cur, route_edges, fs, n_sim=100):
+def simular_fallas(cur, route_edges, fs, n_sim=500):
     """Monte Carlo: n_sim escenarios de sorteo aleatorio (ver _sortear_aristas).
     La ruta sobrevive a un escenario si ninguna de sus aristas falla."""
     expuestas = [e for e in (route_edges or []) if p_efectiva(e, fs) > 0]
@@ -926,16 +994,16 @@ def calcular_rutas_par(origen_key, destino_key, lat=None, lon=None, viento_max_k
         fs = factor_sismo_aristas(cur, dest)
         riesgo_ref = sum(p_efectiva(e, fs) for e in e_r1)
 
-        # 5. Optimización LP — método Simplex (PuLP/CBC, equivalente a CPLEX/GUROBI)
+        # 5. Optimización LP — método Simplex (CPLEX)
         t_lp_start = time.time()
-        e_lp, info_lp = ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_corredor, riesgo_ref, fs)
+        e_lp, info_lp = ruta_optimizacion_lp(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_corredor, riesgo_ref, fs, dist_ref=dist_d1)
         t_lp_ms = round((time.time() - t_lp_start) * 1000, 1)
         geom_lp, dist_lp = extraer_geometria_y_distancia(cur, e_lp, dest)
         m_lp = calcular_metricas(cur, e_lp, e_d2 if e_d2 else e_lp, dist_lp, dist_d2, dest, viento_max_kmh) if e_lp else {}
 
         # 6. Metaheurística ACO
         t_aco_start = time.time()
-        e_aco, _ = ruta_aco(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_corredor)
+        e_aco, _ = ruta_aco(cur, o_nodo, d_nodo, dest, viento_max_kmh, ruta_corredor, fs=fs)
         t_aco_ms = round((time.time() - t_aco_start) * 1000, 1)
         geom_aco, dist_aco = extraer_geometria_y_distancia(cur, e_aco, dest)
         m_aco = calcular_metricas(cur, e_aco, e_d2 if e_d2 else e_aco, dist_aco, dist_d2, dest, viento_max_kmh) if e_aco else {}
@@ -946,13 +1014,14 @@ def calcular_rutas_par(origen_key, destino_key, lat=None, lon=None, viento_max_k
         sim_lp = simular_fallas(cur, e_lp, fs) if e_lp else {}
         sim_aco = simular_fallas(cur, e_aco, fs) if e_aco else {}
 
-        # Resiliencia = supervivencia exacta (comparable entre técnicas). La métrica anterior
-        # (disyunción x seguridad, relativa a la dupla de cada técnica) se conserva como dato secundario.
-        for m_t, e_t in ((m_dijkstra, e_d1), (m_resiliente, e_r1), (m_lp, e_lp), (m_aco, e_aco)):
-            if m_t and e_t:
-                m_t["resiliencia_disyuncion"] = m_t["resiliencia_score"]
-                m_t["resiliencia_score"] = round(supervivencia_exacta(e_t, fs) * 100.0, 1)
-        diff_resil = round(m_resiliente["resiliencia_score"] - m_dijkstra["resiliencia_score"], 1)
+        # Resiliencia = tasa de supervivencia Monte Carlo (500 escenarios).
+        # Captura correlaciones zonales y diferencia rutas que cruzan distintas aristas.
+        for m_t, sim_t, e_t in ((m_dijkstra, sim_dijkstra, e_d1), (m_resiliente, sim_resiliente, e_r1), (m_lp, sim_lp, e_lp), (m_aco, sim_aco, e_aco)):
+            if m_t and sim_t:
+                m_t["resiliencia_disyuncion"] = m_t.get("resiliencia_score", 0)
+                m_t["resiliencia_score"] = round(sim_t.get("tasa_supervivencia", 0), 1)
+                m_t["supervivencia_analitica"] = round(supervivencia_exacta(e_t, fs) * 100.0, 1) if e_t else 0
+        diff_resil = round(m_resiliente.get("resiliencia_score", 0) - m_dijkstra.get("resiliencia_score", 0), 1)
 
         resultado = {
             "origen": orig,
@@ -965,13 +1034,13 @@ def calcular_rutas_par(origen_key, destino_key, lat=None, lon=None, viento_max_k
             "dijkstra_2": {"distancia_m": round(dist_d2, 1), "tramos": len(e_d2), "geom": geom_d2},
             "resiliente_1": {"distancia_m": round(dist_r1, 1), "tramos": len(e_r1), "geom": geom_r1},
             "resiliente_2": {"distancia_m": round(dist_r2, 1), "tramos": len(e_r2), "geom": geom_r2},
-            "optimizacion_lp": {"distancia_m": round(dist_lp, 1), "tramos": len(e_lp), "geom": geom_lp, "algoritmo": "Programación Lineal — método Simplex (PuLP/CBC)", "simplex": info_lp, "tiempo_ms": t_lp_ms},
+            "optimizacion_lp": {"distancia_m": round(dist_lp, 1), "tramos": len(e_lp), "geom": geom_lp, "algoritmo": f"PL min-riesgo — CPLEX ({info_lp.get('solver', 'CPLEX')})", "simplex": info_lp, "tiempo_ms": t_lp_ms},
             "aco": {"distancia_m": round(dist_aco, 1), "tramos": len(e_aco), "geom": geom_aco, "algoritmo": "Ant Colony Optimization (30 hormigas, 40 iteraciones)", "tiempo_ms": t_aco_ms},
             "metricas": {
                 "dijkstra": {**m_dijkstra, "algoritmo": "pgr_dijkstra (distancia pura)", "tiempo_ms": t_dijkstra_ms},
                 "resiliente": {**m_resiliente, "algoritmo": "pgr_dijkstra (cost_resiliente multi-amenaza)", "tiempo_ms": t_resil_ms},
-                "optimizacion_lp": {**m_lp, "algoritmo": "Simplex (PL, min costo s.a. conservación de flujo)", "simplex": info_lp, "tiempo_ms": t_lp_ms} if m_lp else {},
-                "aco": {**m_aco, "algoritmo": "ACO (Ant Colony Optimization)", "tiempo_ms": t_aco_ms} if m_aco else {},
+                "optimizacion_lp": {**m_lp, "algoritmo": "PL Simplex (min riesgo s.a. presupuesto distancia — CPLEX)", "simplex": info_lp, "tiempo_ms": t_lp_ms} if m_lp else {},
+                "aco": {**m_aco, "algoritmo": "ACO risk-aware (30 hormigas × 40 iter, penalización riesgo)", "tiempo_ms": t_aco_ms} if m_aco else {},
                 "diferencial_resiliencia": diff_resil,
             },
             "aristas_vulnerables": {

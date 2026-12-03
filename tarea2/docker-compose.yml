@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: ruteo
       POSTGRES_PASSWORD: ruteo
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -32,8 +32,10 @@ services:
       DB_USER: ruteo
       DB_PASSWORD: ruteo
       FIRMS_MAP_KEY: d3739dfce8747115849167ec3fdc5e23
+      CPLEX_PATH: /opt/cplex/cplex/bin/x86-64_linux/cplex
     volumes:
       - ./:/app
+      - /home/kali/cplex:/opt/cplex:ro
 
   sitio_web:
     build:
@@ -50,10 +52,12 @@ services:
       DB_USER: ruteo
       DB_PASSWORD: ruteo
       PORT: 8080
+      CPLEX_PATH: /opt/cplex/cplex/bin/x86-64_linux/cplex
     ports:
       - "8080:8080"
     volumes:
       - ./:/app
+      - /home/kali/cplex:/opt/cplex:ro
     command: ["python3", "sitio_web/servidor.py"]
 
 volumes:

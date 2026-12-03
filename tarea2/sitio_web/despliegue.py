@@ -95,10 +95,21 @@ def asignar_flota(drones, candidatas, costo, largo, ruta_fn, cubre_fn, autonomia
 
 
 def listar_sismos(cur):
-    """Todos los sismos son validos: el despliegue cubre una zona, no llega a un punto de la red."""
-    cur.execute("SELECT id, magnitud, lugar FROM amenaza_sismos ORDER BY magnitud DESC, id")
-    return [{"id": i, "magnitud": float(m), "lugar": l, "radio_km": radio_zona_km(float(m))}
-            for i, m, l in cur.fetchall()]
+    """Devuelve sismos con conteo de manzanas pobladas en la zona afectada."""
+    cur.execute("""
+        SELECT s.id, s.magnitud, s.lugar,
+               (SELECT count(*) FROM metadata_poblacion p
+                WHERE ST_DWithin(p.geom::geography, s.geom::geography,
+                      CASE WHEN s.magnitud < 4 THEN 5000
+                           WHEN s.magnitud < 5 THEN 10000
+                           WHEN s.magnitud < 6 THEN 20000
+                           ELSE 50000 END)
+                  AND coalesce(p.total_pers, 0) > 0) AS manzanas
+        FROM amenaza_sismos s
+        ORDER BY magnitud DESC, id""")
+    return [{"id": i, "magnitud": float(m), "lugar": l, "radio_km": radio_zona_km(float(m)),
+             "manzanas": int(n)}
+            for i, m, l, n in cur.fetchall()]
 
 
 def calcular_despliegue_sismo(cur, sismo, costo_sql, drones_por_cuartel=1,
@@ -146,7 +157,8 @@ def calcular_despliegue_sismo(cur, sismo, costo_sql, drones_por_cuartel=1,
                      "dano": round(dano_fn(float(mag), prof, dist), 3) if dano_fn else None,
                      "prioridad": prioridad(pers, antig, dist, radio)}
     if not zona or not drones:
-        return {"error": "Sin manzanas pobladas en la zona o sin cuarteles disponibles"}
+        msg = "Sin manzanas pobladas" if not zona else "Sin cuarteles disponibles"
+        return {"error": f"{msg} en radio de {radio} km del epicentro. Prueba un sismo más cercano a la zona urbana."}
 
     top = sorted(zona.values(), key=lambda z: -z["prioridad"])[:MAX_CANDIDATAS]
     cur.execute("""
