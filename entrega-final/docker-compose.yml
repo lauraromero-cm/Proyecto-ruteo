@@ -1,0 +1,64 @@
+services:
+  db:
+    build:
+      context: ./db
+    container_name: ruteo_db
+    environment:
+      POSTGRES_DB: ruteo_drones
+      POSTGRES_USER: ruteo
+      POSTGRES_PASSWORD: ruteo
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ruteo -d ruteo_drones"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  etl:
+    build:
+      context: .
+      dockerfile: etl.Dockerfile
+    container_name: ruteo_etl
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ruteo_drones
+      DB_USER: ruteo
+      DB_PASSWORD: ruteo
+      FIRMS_MAP_KEY: d3739dfce8747115849167ec3fdc5e23
+      CPLEX_PATH: /opt/cplex/cplex/bin/x86-64_linux/cplex
+    volumes:
+      - ./:/app
+      - /home/kali/cplex:/opt/cplex:ro
+
+  sitio_web:
+    build:
+      context: .
+      dockerfile: etl.Dockerfile
+    container_name: ruteo_sitio
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ruteo_drones
+      DB_USER: ruteo
+      DB_PASSWORD: ruteo
+      PORT: 8080
+      CPLEX_PATH: /opt/cplex/cplex/bin/x86-64_linux/cplex
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/app
+      - /home/kali/cplex:/opt/cplex:ro
+    command: ["python3", "sitio_web/servidor.py"]
+
+volumes:
+  db_data:
