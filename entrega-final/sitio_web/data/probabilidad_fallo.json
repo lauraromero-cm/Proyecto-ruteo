@@ -213021,7 +213021,7 @@
     "8940": {
       "tendido": 69,
       "ignicion": 6,
-      "sismo_edificacion": 38
+      "sismo_edificacion": 2
     },
     "9014": {
       "tendido": 27
@@ -213287,7 +213287,7 @@
     },
     "13964": {
       "tendido": 27,
-      "sismo_edificacion": 746
+      "sismo_edificacion": 725
     },
     "13969": {
       "tendido": 27,
@@ -213333,7 +213333,7 @@
     },
     "14013": {
       "tendido": 27,
-      "sismo_edificacion": 568
+      "sismo_edificacion": 592
     },
     "14021": {
       "tendido": 27,
@@ -213345,7 +213345,7 @@
     },
     "14025": {
       "tendido": 27,
-      "sismo_edificacion": 592
+      "sismo_edificacion": 568
     },
     "14026": {
       "tendido": 27,
@@ -220805,7 +220805,7 @@
     },
     "1266": {
       "ignicion": 6,
-      "sismo_edificacion": 5
+      "sismo_edificacion": 4
     },
     "1277": {
       "ignicion": 6
@@ -223140,7 +223140,7 @@
     },
     "8466": {
       "ignicion": 1,
-      "sismo_edificacion": 1297
+      "sismo_edificacion": 1288
     },
     "8467": {
       "ignicion": 1,
@@ -223452,7 +223452,7 @@
     },
     "8759": {
       "ignicion": 6,
-      "sismo_edificacion": 64
+      "sismo_edificacion": 96
     },
     "8760": {
       "ignicion": 6,
@@ -223464,7 +223464,7 @@
     },
     "8762": {
       "ignicion": 6,
-      "sismo_edificacion": 118
+      "sismo_edificacion": 140
     },
     "8763": {
       "ignicion": 6,
@@ -223472,7 +223472,7 @@
     },
     "8764": {
       "ignicion": 6,
-      "sismo_edificacion": 140
+      "sismo_edificacion": 118
     },
     "8765": {
       "ignicion": 6,
@@ -223480,7 +223480,7 @@
     },
     "8766": {
       "ignicion": 6,
-      "sismo_edificacion": 140
+      "sismo_edificacion": 112
     },
     "8767": {
       "ignicion": 6,
@@ -224222,7 +224222,7 @@
     },
     "9746": {
       "ignicion": 6,
-      "sismo_edificacion": 24
+      "sismo_edificacion": 23
     },
     "9752": {
       "ignicion": 6,
@@ -224230,11 +224230,11 @@
     },
     "9854": {
       "ignicion": 6,
-      "sismo_edificacion": 22
+      "sismo_edificacion": 34
     },
     "9871": {
       "ignicion": 6,
-      "sismo_edificacion": 34
+      "sismo_edificacion": 22
     },
     "9879": {
       "ignicion": 6
@@ -227147,7 +227147,7 @@
     },
     "23994": {
       "ignicion": 9,
-      "sismo_edificacion": 1269
+      "sismo_edificacion": 1274
     },
     "23996": {
       "ignicion": 9,
@@ -232649,7 +232649,7 @@
     },
     "34120": {
       "ignicion": 6,
-      "sismo_edificacion": 80
+      "sismo_edificacion": 85
     },
     "34121": {
       "ignicion": 6,
@@ -232685,7 +232685,7 @@
     },
     "34129": {
       "ignicion": 6,
-      "sismo_edificacion": 131
+      "sismo_edificacion": 129
     },
     "34130": {
       "ignicion": 6,
@@ -232801,7 +232801,7 @@
     },
     "34168": {
       "ignicion": 6,
-      "sismo_edificacion": 131
+      "sismo_edificacion": 102
     },
     "34169": {
       "ignicion": 6,
@@ -232809,7 +232809,7 @@
     },
     "34170": {
       "ignicion": 6,
-      "sismo_edificacion": 142
+      "sismo_edificacion": 131
     },
     "34171": {
       "ignicion": 6,
@@ -232829,7 +232829,7 @@
     },
     "34175": {
       "ignicion": 6,
-      "sismo_edificacion": 152
+      "sismo_edificacion": 145
     },
     "34176": {
       "ignicion": 6,
@@ -232837,7 +232837,7 @@
     },
     "34177": {
       "ignicion": 6,
-      "sismo_edificacion": 161
+      "sismo_edificacion": 152
     },
     "34178": {
       "ignicion": 6,
@@ -232853,7 +232853,7 @@
     },
     "34181": {
       "ignicion": 6,
-      "sismo_edificacion": 158
+      "sismo_edificacion": 161
     },
     "34182": {
       "ignicion": 6,
@@ -232881,7 +232881,7 @@
     },
     "34188": {
       "ignicion": 6,
-      "sismo_edificacion": 134
+      "sismo_edificacion": 103
     },
     "34189": {
       "ignicion": 6,
@@ -232889,7 +232889,7 @@
     },
     "34190": {
       "ignicion": 6,
-      "sismo_edificacion": 103
+      "sismo_edificacion": 85
     },
     "34191": {
       "ignicion": 6,
@@ -232913,7 +232913,7 @@
     },
     "34196": {
       "ignicion": 6,
-      "sismo_edificacion": 309
+      "sismo_edificacion": 124
     },
     "34197": {
       "ignicion": 6,
@@ -232929,7 +232929,7 @@
     },
     "34203": {
       "ignicion": 6,
-      "sismo_edificacion": 164
+      "sismo_edificacion": 166
     },
     "34204": {
       "ignicion": 6,
@@ -232937,7 +232937,7 @@
     },
     "34205": {
       "ignicion": 6,
-      "sismo_edificacion": 166
+      "sismo_edificacion": 158
     },
     "34206": {
       "ignicion": 6,
@@ -232945,19 +232945,19 @@
     },
     "34207": {
       "ignicion": 6,
-      "sismo_edificacion": 161
+      "sismo_edificacion": 164
     },
     "34208": {
       "ignicion": 6,
-      "sismo_edificacion": 161
+      "sismo_edificacion": 164
     },
     "34209": {
       "ignicion": 6,
-      "sismo_edificacion": 166
+      "sismo_edificacion": 164
     },
     "34210": {
       "ignicion": 6,
-      "sismo_edificacion": 164
+      "sismo_edificacion": 161
     },
     "34211": {
       "ignicion": 6
@@ -232987,7 +232987,7 @@
     },
     "34229": {
       "ignicion": 6,
-      "sismo_edificacion": 187
+      "sismo_edificacion": 179
     },
     "34232": {
       "ignicion": 6,
@@ -233142,7 +233142,7 @@
     },
     "34278": {
       "ignicion": 6,
-      "sismo_edificacion": 204
+      "sismo_edificacion": 219
     },
     "34279": {
       "ignicion": 6,
@@ -234095,7 +234095,7 @@
     },
     "35351": {
       "ignicion": 9,
-      "sismo_edificacion": 1645
+      "sismo_edificacion": 1643
     },
     "35352": {
       "ignicion": 9,
@@ -234191,7 +234191,7 @@
     },
     "35582": {
       "ignicion": 9,
-      "sismo_edificacion": 1206
+      "sismo_edificacion": 1219
     },
     "35583": {
       "ignicion": 9,
@@ -250778,7 +250778,7 @@
     },
     "48382": {
       "ignicion": 6,
-      "sismo_edificacion": 9
+      "sismo_edificacion": 12
     },
     "48383": {
       "ignicion": 6
@@ -250870,7 +250870,7 @@
     },
     "48415": {
       "ignicion": 6,
-      "sismo_edificacion": 18
+      "sismo_edificacion": 16
     },
     "48416": {
       "ignicion": 6,
@@ -250917,7 +250917,7 @@
     },
     "48427": {
       "ignicion": 6,
-      "sismo_edificacion": 20
+      "sismo_edificacion": 19
     },
     "48428": {
       "ignicion": 6,
@@ -262291,7 +262291,7 @@
     },
     "57075": {
       "ignicion": 9,
-      "sismo_edificacion": 1247
+      "sismo_edificacion": 1244
     },
     "57076": {
       "ignicion": 9,
@@ -266621,7 +266621,7 @@
     },
     "66655": {
       "ignicion": 9,
-      "sismo_edificacion": 1240
+      "sismo_edificacion": 1233
     },
     "66656": {
       "ignicion": 9,
@@ -266629,7 +266629,7 @@
     },
     "66657": {
       "ignicion": 9,
-      "sismo_edificacion": 1206
+      "sismo_edificacion": 1233
     },
     "66658": {
       "ignicion": 9,
@@ -266782,7 +266782,7 @@
     },
     "66709": {
       "ignicion": 9,
-      "sismo_edificacion": 1233
+      "sismo_edificacion": 1206
     },
     "66710": {
       "ignicion": 9
@@ -267065,7 +267065,7 @@
     },
     "66820": {
       "ignicion": 9,
-      "sismo_edificacion": 1226
+      "sismo_edificacion": 1241
     },
     "66821": {
       "ignicion": 9
@@ -267244,7 +267244,7 @@
     },
     "66898": {
       "ignicion": 9,
-      "sismo_edificacion": 1223
+      "sismo_edificacion": 1214
     },
     "66899": {
       "ignicion": 9,
@@ -267355,7 +267355,7 @@
     },
     "66934": {
       "ignicion": 9,
-      "sismo_edificacion": 1206
+      "sismo_edificacion": 1218
     },
     "66935": {
       "ignicion": 9,
@@ -267450,7 +267450,7 @@
     },
     "66963": {
       "ignicion": 9,
-      "sismo_edificacion": 1206
+      "sismo_edificacion": 1217
     },
     "66967": {
       "ignicion": 9,
@@ -267706,7 +267706,7 @@
     },
     "67065": {
       "ignicion": 1,
-      "sismo_edificacion": 1297
+      "sismo_edificacion": 1288
     },
     "67066": {
       "ignicion": 1,
@@ -269108,7 +269108,7 @@
     },
     "70156": {
       "ignicion": 9,
-      "sismo_edificacion": 1672
+      "sismo_edificacion": 1669
     },
     "70157": {
       "ignicion": 9,
@@ -269116,7 +269116,7 @@
     },
     "70158": {
       "ignicion": 3,
-      "sismo_edificacion": 1677
+      "sismo_edificacion": 1672
     },
     "70171": {
       "ignicion": 9
@@ -270223,7 +270223,7 @@
     },
     "72987": {
       "ignicion": 1,
-      "sismo_edificacion": 444
+      "sismo_edificacion": 442
     },
     "72988": {
       "ignicion": 1,
@@ -272215,7 +272215,7 @@
     },
     "74469": {
       "ignicion": 3,
-      "sismo_edificacion": 1832
+      "sismo_edificacion": 1831
     },
     "74470": {
       "ignicion": 6
@@ -272877,11 +272877,11 @@
     },
     "75168": {
       "ignicion": 6,
-      "sismo_edificacion": 77
+      "sismo_edificacion": 79
     },
     "75169": {
       "ignicion": 6,
-      "sismo_edificacion": 83
+      "sismo_edificacion": 68
     },
     "75170": {
       "ignicion": 6,
@@ -272893,23 +272893,23 @@
     },
     "75172": {
       "ignicion": 6,
-      "sismo_edificacion": 79
+      "sismo_edificacion": 83
     },
     "75173": {
       "ignicion": 6,
-      "sismo_edificacion": 77
+      "sismo_edificacion": 79
     },
     "75174": {
       "ignicion": 6,
-      "sismo_edificacion": 84
+      "sismo_edificacion": 83
     },
     "75175": {
       "ignicion": 6,
-      "sismo_edificacion": 79
+      "sismo_edificacion": 83
     },
     "75176": {
       "ignicion": 6,
-      "sismo_edificacion": 77
+      "sismo_edificacion": 94
     },
     "75177": {
       "ignicion": 6,
@@ -272925,7 +272925,7 @@
     },
     "75180": {
       "ignicion": 6,
-      "sismo_edificacion": 77
+      "sismo_edificacion": 101
     },
     "75181": {
       "ignicion": 6,
@@ -272941,11 +272941,11 @@
     },
     "75184": {
       "ignicion": 6,
-      "sismo_edificacion": 77
+      "sismo_edificacion": 115
     },
     "75185": {
       "ignicion": 6,
-      "sismo_edificacion": 105
+      "sismo_edificacion": 77
     },
     "75186": {
       "ignicion": 6,
@@ -272971,7 +272971,7 @@
     },
     "75192": {
       "ignicion": 6,
-      "sismo_edificacion": 115
+      "sismo_edificacion": 105
     },
     "75252": {
       "ignicion": 6,
@@ -273023,7 +273023,7 @@
     },
     "75264": {
       "ignicion": 6,
-      "sismo_edificacion": 196
+      "sismo_edificacion": 204
     },
     "75265": {
       "ignicion": 6,
@@ -273063,7 +273063,7 @@
     },
     "75274": {
       "ignicion": 6,
-      "sismo_edificacion": 196
+      "sismo_edificacion": 204
     },
     "75275": {
       "ignicion": 6,
@@ -273071,7 +273071,7 @@
     },
     "75276": {
       "ignicion": 6,
-      "sismo_edificacion": 204
+      "sismo_edificacion": 205
     },
     "75277": {
       "ignicion": 6,
@@ -273090,7 +273090,7 @@
     },
     "75281": {
       "ignicion": 6,
-      "sismo_edificacion": 205
+      "sismo_edificacion": 204
     },
     "75282": {
       "ignicion": 6
@@ -273244,7 +273244,7 @@
     },
     "75335": {
       "ignicion": 6,
-      "sismo_edificacion": 150
+      "sismo_edificacion": 174
     },
     "75336": {
       "ignicion": 6,
@@ -273278,7 +273278,7 @@
     },
     "75344": {
       "ignicion": 6,
-      "sismo_edificacion": 117
+      "sismo_edificacion": 105
     },
     "75345": {
       "ignicion": 6,
@@ -273290,7 +273290,7 @@
     },
     "75347": {
       "ignicion": 6,
-      "sismo_edificacion": 117
+      "sismo_edificacion": 115
     },
     "75348": {
       "ignicion": 6,
@@ -273302,7 +273302,7 @@
     },
     "75350": {
       "ignicion": 6,
-      "sismo_edificacion": 117
+      "sismo_edificacion": 133
     },
     "75351": {
       "ignicion": 6,
@@ -273310,7 +273310,7 @@
     },
     "75352": {
       "ignicion": 6,
-      "sismo_edificacion": 133
+      "sismo_edificacion": 115
     },
     "75353": {
       "ignicion": 6,
@@ -273402,7 +273402,7 @@
     },
     "75379": {
       "ignicion": 6,
-      "sismo_edificacion": 121
+      "sismo_edificacion": 120
     },
     "75380": {
       "ignicion": 6,
@@ -273422,11 +273422,11 @@
     },
     "75384": {
       "ignicion": 6,
-      "sismo_edificacion": 83
+      "sismo_edificacion": 84
     },
     "75385": {
       "ignicion": 6,
-      "sismo_edificacion": 157
+      "sismo_edificacion": 154
     },
     "75386": {
       "ignicion": 6,
@@ -273434,11 +273434,11 @@
     },
     "75387": {
       "ignicion": 6,
-      "sismo_edificacion": 174
+      "sismo_edificacion": 154
     },
     "75388": {
       "ignicion": 6,
-      "sismo_edificacion": 120
+      "sismo_edificacion": 121
     },
     "75389": {
       "ignicion": 6,
@@ -273458,7 +273458,7 @@
     },
     "75393": {
       "ignicion": 6,
-      "sismo_edificacion": 121
+      "sismo_edificacion": 86
     },
     "75394": {
       "ignicion": 6,
@@ -273470,7 +273470,7 @@
     },
     "75396": {
       "ignicion": 6,
-      "sismo_edificacion": 154
+      "sismo_edificacion": 157
     },
     "75397": {
       "ignicion": 6,
@@ -273494,7 +273494,7 @@
     },
     "75402": {
       "ignicion": 6,
-      "sismo_edificacion": 150
+      "sismo_edificacion": 174
     },
     "75403": {
       "ignicion": 6,
@@ -273554,7 +273554,7 @@
     },
     "75621": {
       "ignicion": 6,
-      "sismo_edificacion": 77
+      "sismo_edificacion": 94
     },
     "75622": {
       "ignicion": 6,
@@ -273574,7 +273574,7 @@
     },
     "75626": {
       "ignicion": 6,
-      "sismo_edificacion": 94
+      "sismo_edificacion": 77
     },
     "75627": {
       "ignicion": 6
@@ -273622,7 +273622,7 @@
     },
     "75642": {
       "ignicion": 6,
-      "sismo_edificacion": 115
+      "sismo_edificacion": 143
     },
     "75643": {
       "ignicion": 6,
@@ -273630,7 +273630,7 @@
     },
     "75644": {
       "ignicion": 6,
-      "sismo_edificacion": 143
+      "sismo_edificacion": 139
     },
     "75645": {
       "ignicion": 6,
@@ -274096,11 +274096,11 @@
     },
     "76431": {
       "ignicion": 6,
-      "sismo_edificacion": 119
+      "sismo_edificacion": 116
     },
     "76432": {
       "ignicion": 6,
-      "sismo_edificacion": 115
+      "sismo_edificacion": 116
     },
     "76433": {
       "ignicion": 6,
@@ -274112,15 +274112,15 @@
     },
     "76435": {
       "ignicion": 6,
-      "sismo_edificacion": 119
+      "sismo_edificacion": 120
     },
     "76436": {
       "ignicion": 6,
-      "sismo_edificacion": 119
+      "sismo_edificacion": 116
     },
     "76437": {
       "ignicion": 6,
-      "sismo_edificacion": 83
+      "sismo_edificacion": 119
     },
     "76497": {
       "ignicion": 6,
@@ -274128,18 +274128,18 @@
     },
     "76498": {
       "ignicion": 6,
-      "sismo_edificacion": 147
+      "sismo_edificacion": 169
     },
     "76499": {
       "ignicion": 6,
-      "sismo_edificacion": 169
+      "sismo_edificacion": 147
     },
     "76500": {
       "ignicion": 6
     },
     "76501": {
       "ignicion": 6,
-      "sismo_edificacion": 147
+      "sismo_edificacion": 176
     },
     "76502": {
       "ignicion": 6
@@ -274150,7 +274150,7 @@
     },
     "76504": {
       "ignicion": 6,
-      "sismo_edificacion": 117
+      "sismo_edificacion": 123
     },
     "76505": {
       "ignicion": 6,
@@ -274181,7 +274181,7 @@
     },
     "76512": {
       "ignicion": 6,
-      "sismo_edificacion": 147
+      "sismo_edificacion": 169
     },
     "76513": {
       "ignicion": 6,
@@ -274199,7 +274199,7 @@
     },
     "76517": {
       "ignicion": 6,
-      "sismo_edificacion": 147
+      "sismo_edificacion": 176
     },
     "76518": {
       "ignicion": 6,
@@ -274207,7 +274207,7 @@
     },
     "76519": {
       "ignicion": 6,
-      "sismo_edificacion": 147
+      "sismo_edificacion": 169
     },
     "76520": {
       "ignicion": 6,
@@ -275693,7 +275693,7 @@
     },
     "77258": {
       "ignicion": 3,
-      "sismo_edificacion": 1782
+      "sismo_edificacion": 1781
     },
     "77259": {
       "ignicion": 3
@@ -275821,11 +275821,11 @@
     },
     "77321": {
       "ignicion": 6,
-      "sismo_edificacion": 123
+      "sismo_edificacion": 117
     },
     "77322": {
       "ignicion": 6,
-      "sismo_edificacion": 133
+      "sismo_edificacion": 117
     },
     "77323": {
       "ignicion": 6,
@@ -275855,7 +275855,7 @@
     },
     "77330": {
       "ignicion": 6,
-      "sismo_edificacion": 283
+      "sismo_edificacion": 127
     },
     "77331": {
       "ignicion": 6,
@@ -278092,7 +278092,7 @@
     },
     "79255": {
       "ignicion": 6,
-      "sismo_edificacion": 280
+      "sismo_edificacion": 156
     },
     "79256": {
       "ignicion": 6,
@@ -278100,7 +278100,7 @@
     },
     "79257": {
       "ignicion": 6,
-      "sismo_edificacion": 281
+      "sismo_edificacion": 156
     },
     "79258": {
       "ignicion": 6,
@@ -278124,7 +278124,7 @@
     },
     "79263": {
       "ignicion": 6,
-      "sismo_edificacion": 280
+      "sismo_edificacion": 146
     },
     "79264": {
       "ignicion": 6,
@@ -278132,7 +278132,7 @@
     },
     "79265": {
       "ignicion": 6,
-      "sismo_edificacion": 281
+      "sismo_edificacion": 280
     },
     "79266": {
       "ignicion": 6,
@@ -278420,15 +278420,15 @@
     },
     "79443": {
       "ignicion": 6,
-      "sismo_edificacion": 180
+      "sismo_edificacion": 175
     },
     "79444": {
       "ignicion": 6,
-      "sismo_edificacion": 180
+      "sismo_edificacion": 306
     },
     "79445": {
       "ignicion": 6,
-      "sismo_edificacion": 180
+      "sismo_edificacion": 175
     },
     "79446": {
       "ignicion": 6,
@@ -278440,7 +278440,7 @@
     },
     "79448": {
       "ignicion": 6,
-      "sismo_edificacion": 172
+      "sismo_edificacion": 283
     },
     "79449": {
       "ignicion": 6,
@@ -278468,7 +278468,7 @@
     },
     "79455": {
       "ignicion": 6,
-      "sismo_edificacion": 172
+      "sismo_edificacion": 167
     },
     "79456": {
       "ignicion": 6,
@@ -278517,7 +278517,7 @@
     },
     "79468": {
       "ignicion": 6,
-      "sismo_edificacion": 264
+      "sismo_edificacion": 261
     },
     "79469": {
       "ignicion": 6,
@@ -278557,7 +278557,7 @@
     },
     "79478": {
       "ignicion": 6,
-      "sismo_edificacion": 265
+      "sismo_edificacion": 261
     },
     "79479": {
       "ignicion": 6,
@@ -282569,7 +282569,7 @@
     },
     "82564": {
       "ignicion": 3,
-      "sismo_edificacion": 1712
+      "sismo_edificacion": 1882
     },
     "82565": {
       "ignicion": 3,
@@ -283485,7 +283485,7 @@
     },
     "83853": {
       "ignicion": 3,
-      "sismo_edificacion": 1672
+      "sismo_edificacion": 1677
     },
     "83859": {
       "ignicion": 3
@@ -285518,7 +285518,7 @@
     },
     "86217": {
       "ignicion": 6,
-      "sismo_edificacion": 283
+      "sismo_edificacion": 281
     },
     "86218": {
       "ignicion": 6,
@@ -287607,7 +287607,7 @@
     },
     "88248": {
       "ignicion": 9,
-      "sismo_edificacion": 1218
+      "sismo_edificacion": 1206
     },
     "88249": {
       "ignicion": 9,
@@ -287756,7 +287756,7 @@
     },
     "88571": {
       "ignicion": 9,
-      "sismo_edificacion": 1219
+      "sismo_edificacion": 1214
     },
     "88572": {
       "ignicion": 9,
@@ -288418,7 +288418,7 @@
     },
     "89207": {
       "ignicion": 6,
-      "sismo_edificacion": 276
+      "sismo_edificacion": 312
     },
     "89208": {
       "ignicion": 6,
@@ -288466,7 +288466,7 @@
     },
     "89228": {
       "ignicion": 6,
-      "sismo_edificacion": 276
+      "sismo_edificacion": 312
     },
     "89229": {
       "ignicion": 6,
@@ -290612,7 +290612,7 @@
     },
     "90316": {
       "ignicion": 6,
-      "sismo_edificacion": 265
+      "sismo_edificacion": 195
     },
     "90317": {
       "ignicion": 6,
@@ -290729,7 +290729,7 @@
     },
     "90348": {
       "ignicion": 6,
-      "sismo_edificacion": 146
+      "sismo_edificacion": 280
     },
     "90349": {
       "ignicion": 6,
@@ -290745,7 +290745,7 @@
     },
     "90352": {
       "ignicion": 6,
-      "sismo_edificacion": 306
+      "sismo_edificacion": 146
     },
     "90353": {
       "ignicion": 6,
@@ -290795,7 +290795,7 @@
     },
     "90365": {
       "ignicion": 6,
-      "sismo_edificacion": 182
+      "sismo_edificacion": 180
     },
     "90366": {
       "ignicion": 6,
@@ -290857,7 +290857,7 @@
     },
     "90381": {
       "ignicion": 6,
-      "sismo_edificacion": 260
+      "sismo_edificacion": 261
     },
     "90382": {
       "ignicion": 6,
@@ -290900,7 +290900,7 @@
     },
     "90392": {
       "ignicion": 6,
-      "sismo_edificacion": 231
+      "sismo_edificacion": 313
     },
     "90393": {
       "ignicion": 6,
@@ -291946,7 +291946,7 @@
     },
     "90929": {
       "ignicion": 6,
-      "sismo_edificacion": 17
+      "sismo_edificacion": 19
     },
     "90930": {
       "ignicion": 6,
@@ -291954,7 +291954,7 @@
     },
     "90931": {
       "ignicion": 6,
-      "sismo_edificacion": 20
+      "sismo_edificacion": 19
     },
     "90932": {
       "ignicion": 6,
@@ -303508,11 +303508,11 @@
     },
     "98748": {
       "ignicion": 6,
-      "sismo_edificacion": 123
+      "sismo_edificacion": 284
     },
     "98749": {
       "ignicion": 6,
-      "sismo_edificacion": 284
+      "sismo_edificacion": 105
     },
     "98750": {
       "ignicion": 6
@@ -303533,11 +303533,11 @@
     },
     "98755": {
       "ignicion": 6,
-      "sismo_edificacion": 286
+      "sismo_edificacion": 285
     },
     "98756": {
       "ignicion": 6,
-      "sismo_edificacion": 127
+      "sismo_edificacion": 286
     },
     "98757": {
       "ignicion": 6
@@ -303605,7 +303605,7 @@
     },
     "98778": {
       "ignicion": 6,
-      "sismo_edificacion": 105
+      "sismo_edificacion": 117
     },
     "98779": {
       "ignicion": 6,
@@ -303613,7 +303613,7 @@
     },
     "98780": {
       "ignicion": 6,
-      "sismo_edificacion": 284
+      "sismo_edificacion": 105
     },
     "98790": {
       "ignicion": 3,
@@ -308050,7 +308050,7 @@
     },
     "101466": {
       "ignicion": 9,
-      "sismo_edificacion": 1218
+      "sismo_edificacion": 1206
     },
     "101467": {
       "ignicion": 9,
@@ -354711,7 +354711,7 @@
     },
     "7894": {
       "areas_protegidas": 9,
-      "sismo_edificacion": 385
+      "sismo_edificacion": 379
     },
     "7895": {
       "areas_protegidas": 9
@@ -355175,7 +355175,7 @@
     },
     "93144": {
       "areas_protegidas": 9,
-      "sismo_edificacion": 378
+      "sismo_edificacion": 389
     },
     "93145": {
       "areas_protegidas": 9
@@ -355458,10 +355458,10 @@
       "sismo_edificacion": 318
     },
     "4784": {
-      "sismo_edificacion": 320
+      "sismo_edificacion": 328
     },
     "4792": {
-      "sismo_edificacion": 320
+      "sismo_edificacion": 328
     },
     "4796": {
       "sismo_edificacion": 336
@@ -355494,7 +355494,7 @@
       "sismo_edificacion": 344
     },
     "4884": {
-      "sismo_edificacion": 382
+      "sismo_edificacion": 360
     },
     "4885": {
       "sismo_edificacion": 382
@@ -355506,7 +355506,7 @@
       "sismo_edificacion": 348
     },
     "4888": {
-      "sismo_edificacion": 348
+      "sismo_edificacion": 360
     },
     "4889": {
       "sismo_edificacion": 335
@@ -355524,7 +355524,7 @@
       "sismo_edificacion": 360
     },
     "4909": {
-      "sismo_edificacion": 360
+      "sismo_edificacion": 348
     },
     "4910": {
       "sismo_edificacion": 360
@@ -355542,7 +355542,7 @@
       "sismo_edificacion": 394
     },
     "4916": {
-      "sismo_edificacion": 394
+      "sismo_edificacion": 391
     },
     "4917": {
       "sismo_edificacion": 394
@@ -355578,7 +355578,7 @@
       "sismo_edificacion": 348
     },
     "4992": {
-      "sismo_edificacion": 348
+      "sismo_edificacion": 369
     },
     "5052": {
       "sismo_edificacion": 722
@@ -355941,7 +355941,7 @@
       "sismo_edificacion": 413
     },
     "7350": {
-      "sismo_edificacion": 406
+      "sismo_edificacion": 413
     },
     "7374": {
       "sismo_edificacion": 1239
@@ -356184,13 +356184,13 @@
       "sismo_edificacion": 293
     },
     "8938": {
-      "sismo_edificacion": 31
+      "sismo_edificacion": 38
     },
     "8941": {
       "sismo_edificacion": 10
     },
     "8943": {
-      "sismo_edificacion": 38
+      "sismo_edificacion": 31
     },
     "8947": {
       "sismo_edificacion": 274
@@ -356337,7 +356337,7 @@
       "sismo_edificacion": 50
     },
     "9702": {
-      "sismo_edificacion": 47
+      "sismo_edificacion": 59
     },
     "9703": {
       "sismo_edificacion": 47
@@ -356355,7 +356355,7 @@
       "sismo_edificacion": 61
     },
     "9708": {
-      "sismo_edificacion": 59
+      "sismo_edificacion": 58
     },
     "9709": {
       "sismo_edificacion": 69
@@ -356403,7 +356403,7 @@
       "sismo_edificacion": 54
     },
     "9735": {
-      "sismo_edificacion": 60
+      "sismo_edificacion": 54
     },
     "9736": {
       "sismo_edificacion": 34
@@ -356529,7 +356529,7 @@
       "sismo_edificacion": 36
     },
     "9809": {
-      "sismo_edificacion": 113
+      "sismo_edificacion": 110
     },
     "9813": {
       "sismo_edificacion": 93
@@ -356541,13 +356541,13 @@
       "sismo_edificacion": 93
     },
     "9816": {
-      "sismo_edificacion": 93
+      "sismo_edificacion": 70
     },
     "9817": {
       "sismo_edificacion": 113
     },
     "9818": {
-      "sismo_edificacion": 113
+      "sismo_edificacion": 110
     },
     "9819": {
       "sismo_edificacion": 113
@@ -356622,7 +356622,7 @@
       "sismo_edificacion": 36
     },
     "9868": {
-      "sismo_edificacion": 32
+      "sismo_edificacion": 33
     },
     "9869": {
       "sismo_edificacion": 34
@@ -356634,13 +356634,13 @@
       "sismo_edificacion": 34
     },
     "9873": {
-      "sismo_edificacion": 33
+      "sismo_edificacion": 32
     },
     "9874": {
-      "sismo_edificacion": 34
+      "sismo_edificacion": 33
     },
     "9875": {
-      "sismo_edificacion": 33
+      "sismo_edificacion": 6
     },
     "9876": {
       "sismo_edificacion": 33
@@ -356772,7 +356772,7 @@
       "sismo_edificacion": 356
     },
     "10937": {
-      "sismo_edificacion": 367
+      "sismo_edificacion": 356
     },
     "10948": {
       "sismo_edificacion": 380
@@ -356805,7 +356805,7 @@
       "sismo_edificacion": 379
     },
     "10983": {
-      "sismo_edificacion": 334
+      "sismo_edificacion": 330
     },
     "10985": {
       "sismo_edificacion": 356
@@ -356817,7 +356817,7 @@
       "sismo_edificacion": 1
     },
     "12189": {
-      "sismo_edificacion": 1543
+      "sismo_edificacion": 1530
     },
     "12196": {
       "sismo_edificacion": 1588
@@ -356877,7 +356877,7 @@
       "sismo_edificacion": 975
     },
     "12477": {
-      "sismo_edificacion": 975
+      "sismo_edificacion": 1007
     },
     "12481": {
       "sismo_edificacion": 959
@@ -356898,7 +356898,7 @@
       "sismo_edificacion": 931
     },
     "12517": {
-      "sismo_edificacion": 1025
+      "sismo_edificacion": 1039
     },
     "12545": {
       "sismo_edificacion": 975
@@ -356973,7 +356973,7 @@
       "sismo_edificacion": 1116
     },
     "12826": {
-      "sismo_edificacion": 1090
+      "sismo_edificacion": 1103
     },
     "12830": {
       "sismo_edificacion": 1090
@@ -357372,7 +357372,7 @@
       "sismo_edificacion": 752
     },
     "13974": {
-      "sismo_edificacion": 705
+      "sismo_edificacion": 731
     },
     "13975": {
       "sismo_edificacion": 746
@@ -357387,7 +357387,7 @@
       "sismo_edificacion": 788
     },
     "13981": {
-      "sismo_edificacion": 746
+      "sismo_edificacion": 788
     },
     "13984": {
       "sismo_edificacion": 687
@@ -357435,7 +357435,7 @@
       "sismo_edificacion": 590
     },
     "14014": {
-      "sismo_edificacion": 587
+      "sismo_edificacion": 568
     },
     "14015": {
       "sismo_edificacion": 590
@@ -357447,7 +357447,7 @@
       "sismo_edificacion": 608
     },
     "14018": {
-      "sismo_edificacion": 590
+      "sismo_edificacion": 568
     },
     "14019": {
       "sismo_edificacion": 590
@@ -357501,7 +357501,7 @@
       "sismo_edificacion": 645
     },
     "14053": {
-      "sismo_edificacion": 678
+      "sismo_edificacion": 713
     },
     "14054": {
       "sismo_edificacion": 713
@@ -357510,7 +357510,7 @@
       "sismo_edificacion": 713
     },
     "14059": {
-      "sismo_edificacion": 713
+      "sismo_edificacion": 678
     },
     "14060": {
       "sismo_edificacion": 674
@@ -357576,7 +357576,7 @@
       "sismo_edificacion": 662
     },
     "14088": {
-      "sismo_edificacion": 662
+      "sismo_edificacion": 671
     },
     "14089": {
       "sismo_edificacion": 707
@@ -357645,7 +357645,7 @@
       "sismo_edificacion": 737
     },
     "14145": {
-      "sismo_edificacion": 761
+      "sismo_edificacion": 713
     },
     "14146": {
       "sismo_edificacion": 761
@@ -357693,7 +357693,7 @@
       "sismo_edificacion": 756
     },
     "14171": {
-      "sismo_edificacion": 743
+      "sismo_edificacion": 756
     },
     "14172": {
       "sismo_edificacion": 756
@@ -357741,7 +357741,7 @@
       "sismo_edificacion": 749
     },
     "14262": {
-      "sismo_edificacion": 701
+      "sismo_edificacion": 723
     },
     "14264": {
       "sismo_edificacion": 773
@@ -357765,7 +357765,7 @@
       "sismo_edificacion": 789
     },
     "14271": {
-      "sismo_edificacion": 764
+      "sismo_edificacion": 723
     },
     "14297": {
       "sismo_edificacion": 763
@@ -357906,7 +357906,7 @@
       "sismo_edificacion": 1455
     },
     "14414": {
-      "sismo_edificacion": 1482
+      "sismo_edificacion": 1461
     },
     "14415": {
       "sismo_edificacion": 1503
@@ -358023,7 +358023,7 @@
       "sismo_edificacion": 1488
     },
     "14519": {
-      "sismo_edificacion": 1455
+      "sismo_edificacion": 1460
     },
     "14524": {
       "sismo_edificacion": 1451
@@ -358170,7 +358170,7 @@
       "sismo_edificacion": 1554
     },
     "14609": {
-      "sismo_edificacion": 1565
+      "sismo_edificacion": 1550
     },
     "14612": {
       "sismo_edificacion": 1554
@@ -358371,7 +358371,7 @@
       "sismo_edificacion": 594
     },
     "15507": {
-      "sismo_edificacion": 594
+      "sismo_edificacion": 578
     },
     "15508": {
       "sismo_edificacion": 638
@@ -358386,7 +358386,7 @@
       "sismo_edificacion": 329
     },
     "15908": {
-      "sismo_edificacion": 334
+      "sismo_edificacion": 330
     },
     "15912": {
       "sismo_edificacion": 327
@@ -358404,7 +358404,7 @@
       "sismo_edificacion": 326
     },
     "15928": {
-      "sismo_edificacion": 325
+      "sismo_edificacion": 326
     },
     "15929": {
       "sismo_edificacion": 326
@@ -358422,7 +358422,7 @@
       "sismo_edificacion": 322
     },
     "17519": {
-      "sismo_edificacion": 326
+      "sismo_edificacion": 325
     },
     "17526": {
       "sismo_edificacion": 339
@@ -358533,7 +358533,7 @@
       "sismo_edificacion": 701
     },
     "19960": {
-      "sismo_edificacion": 701
+      "sismo_edificacion": 720
     },
     "19961": {
       "sismo_edificacion": 701
@@ -358542,7 +358542,7 @@
       "sismo_edificacion": 701
     },
     "19963": {
-      "sismo_edificacion": 701
+      "sismo_edificacion": 587
     },
     "19964": {
       "sismo_edificacion": 701
@@ -358551,7 +358551,7 @@
       "sismo_edificacion": 701
     },
     "19966": {
-      "sismo_edificacion": 587
+      "sismo_edificacion": 701
     },
     "19967": {
       "sismo_edificacion": 701
@@ -358581,7 +358581,7 @@
       "sismo_edificacion": 782
     },
     "19998": {
-      "sismo_edificacion": 773
+      "sismo_edificacion": 782
     },
     "20002": {
       "sismo_edificacion": 782
@@ -358650,7 +358650,7 @@
       "sismo_edificacion": 663
     },
     "20182": {
-      "sismo_edificacion": 618
+      "sismo_edificacion": 571
     },
     "20191": {
       "sismo_edificacion": 571
@@ -358860,7 +358860,7 @@
       "sismo_edificacion": 493
     },
     "22074": {
-      "sismo_edificacion": 503
+      "sismo_edificacion": 493
     },
     "22086": {
       "sismo_edificacion": 479
@@ -359073,7 +359073,7 @@
       "sismo_edificacion": 1384
     },
     "23877": {
-      "sismo_edificacion": 1384
+      "sismo_edificacion": 1404
     },
     "23878": {
       "sismo_edificacion": 1384
@@ -359148,7 +359148,7 @@
       "sismo_edificacion": 1401
     },
     "23920": {
-      "sismo_edificacion": 1401
+      "sismo_edificacion": 1418
     },
     "23921": {
       "sismo_edificacion": 1401
@@ -359160,7 +359160,7 @@
       "sismo_edificacion": 1401
     },
     "23933": {
-      "sismo_edificacion": 1418
+      "sismo_edificacion": 1401
     },
     "23936": {
       "sismo_edificacion": 1436
@@ -359481,7 +359481,7 @@
       "sismo_edificacion": 1919
     },
     "26841": {
-      "sismo_edificacion": 1919
+      "sismo_edificacion": 1902
     },
     "26843": {
       "sismo_edificacion": 1996
@@ -359784,7 +359784,7 @@
       "sismo_edificacion": 409
     },
     "31286": {
-      "sismo_edificacion": 452
+      "sismo_edificacion": 440
     },
     "31289": {
       "sismo_edificacion": 440
@@ -359814,7 +359814,7 @@
       "sismo_edificacion": 506
     },
     "31458": {
-      "sismo_edificacion": 595
+      "sismo_edificacion": 554
     },
     "31460": {
       "sismo_edificacion": 515
@@ -359907,7 +359907,7 @@
       "sismo_edificacion": 595
     },
     "31532": {
-      "sismo_edificacion": 599
+      "sismo_edificacion": 602
     },
     "31533": {
       "sismo_edificacion": 595
@@ -359931,7 +359931,7 @@
       "sismo_edificacion": 602
     },
     "31544": {
-      "sismo_edificacion": 604
+      "sismo_edificacion": 526
     },
     "31545": {
       "sismo_edificacion": 604
@@ -359955,7 +359955,7 @@
       "sismo_edificacion": 617
     },
     "31556": {
-      "sismo_edificacion": 654
+      "sismo_edificacion": 649
     },
     "31557": {
       "sismo_edificacion": 654
@@ -359967,7 +359967,7 @@
       "sismo_edificacion": 654
     },
     "31560": {
-      "sismo_edificacion": 622
+      "sismo_edificacion": 654
     },
     "31561": {
       "sismo_edificacion": 622
@@ -359997,7 +359997,7 @@
       "sismo_edificacion": 506
     },
     "31584": {
-      "sismo_edificacion": 524
+      "sismo_edificacion": 526
     },
     "31594": {
       "sismo_edificacion": 519
@@ -360033,7 +360033,7 @@
       "sismo_edificacion": 526
     },
     "31662": {
-      "sismo_edificacion": 526
+      "sismo_edificacion": 524
     },
     "31663": {
       "sismo_edificacion": 562
@@ -360075,7 +360075,7 @@
       "sismo_edificacion": 681
     },
     "31698": {
-      "sismo_edificacion": 683
+      "sismo_edificacion": 692
     },
     "31701": {
       "sismo_edificacion": 727
@@ -360150,7 +360150,7 @@
       "sismo_edificacion": 566
     },
     "31755": {
-      "sismo_edificacion": 589
+      "sismo_edificacion": 573
     },
     "31756": {
       "sismo_edificacion": 552
@@ -360165,7 +360165,7 @@
       "sismo_edificacion": 552
     },
     "31764": {
-      "sismo_edificacion": 566
+      "sismo_edificacion": 552
     },
     "31765": {
       "sismo_edificacion": 629
@@ -360180,7 +360180,7 @@
       "sismo_edificacion": 571
     },
     "31833": {
-      "sismo_edificacion": 607
+      "sismo_edificacion": 627
     },
     "31834": {
       "sismo_edificacion": 607
@@ -360354,7 +360354,7 @@
       "sismo_edificacion": 163
     },
     "33922": {
-      "sismo_edificacion": 155
+      "sismo_edificacion": 163
     },
     "33923": {
       "sismo_edificacion": 186
@@ -360417,7 +360417,7 @@
       "sismo_edificacion": 193
     },
     "33943": {
-      "sismo_edificacion": 206
+      "sismo_edificacion": 212
     },
     "33945": {
       "sismo_edificacion": 202
@@ -360435,7 +360435,7 @@
       "sismo_edificacion": 212
     },
     "33953": {
-      "sismo_edificacion": 200
+      "sismo_edificacion": 203
     },
     "33954": {
       "sismo_edificacion": 203
@@ -360447,7 +360447,7 @@
       "sismo_edificacion": 197
     },
     "33957": {
-      "sismo_edificacion": 200
+      "sismo_edificacion": 203
     },
     "33959": {
       "sismo_edificacion": 197
@@ -360534,7 +360534,7 @@
       "sismo_edificacion": 215
     },
     "34000": {
-      "sismo_edificacion": 215
+      "sismo_edificacion": 207
     },
     "34001": {
       "sismo_edificacion": 211
@@ -360747,7 +360747,7 @@
       "sismo_edificacion": 309
     },
     "34119": {
-      "sismo_edificacion": 85
+      "sismo_edificacion": 309
     },
     "34155": {
       "sismo_edificacion": 309
@@ -360771,7 +360771,7 @@
       "sismo_edificacion": 309
     },
     "34214": {
-      "sismo_edificacion": 177
+      "sismo_edificacion": 179
     },
     "34216": {
       "sismo_edificacion": 76
@@ -360795,7 +360795,7 @@
       "sismo_edificacion": 76
     },
     "34230": {
-      "sismo_edificacion": 173
+      "sismo_edificacion": 179
     },
     "34231": {
       "sismo_edificacion": 179
@@ -360831,16 +360831,16 @@
       "sismo_edificacion": 290
     },
     "34302": {
-      "sismo_edificacion": 290
+      "sismo_edificacion": 226
     },
     "34303": {
-      "sismo_edificacion": 290
+      "sismo_edificacion": 227
     },
     "34304": {
-      "sismo_edificacion": 290
+      "sismo_edificacion": 227
     },
     "34305": {
-      "sismo_edificacion": 227
+      "sismo_edificacion": 290
     },
     "34306": {
       "sismo_edificacion": 290
@@ -361098,7 +361098,7 @@
       "sismo_edificacion": 201
     },
     "34432": {
-      "sismo_edificacion": 201
+      "sismo_edificacion": 178
     },
     "34433": {
       "sismo_edificacion": 201
@@ -361107,7 +361107,7 @@
       "sismo_edificacion": 201
     },
     "34435": {
-      "sismo_edificacion": 201
+      "sismo_edificacion": 178
     },
     "34436": {
       "sismo_edificacion": 201
@@ -361116,7 +361116,7 @@
       "sismo_edificacion": 178
     },
     "34438": {
-      "sismo_edificacion": 201
+      "sismo_edificacion": 178
     },
     "34439": {
       "sismo_edificacion": 178
@@ -361221,7 +361221,7 @@
       "sismo_edificacion": 1680
     },
     "35394": {
-      "sismo_edificacion": 1680
+      "sismo_edificacion": 1683
     },
     "35396": {
       "sismo_edificacion": 1691
@@ -361335,7 +361335,7 @@
       "sismo_edificacion": 242
     },
     "37295": {
-      "sismo_edificacion": 243
+      "sismo_edificacion": 242
     },
     "37296": {
       "sismo_edificacion": 242
@@ -361470,7 +361470,7 @@
       "sismo_edificacion": 238
     },
     "37468": {
-      "sismo_edificacion": 238
+      "sismo_edificacion": 236
     },
     "37469": {
       "sismo_edificacion": 236
@@ -361617,7 +361617,7 @@
       "sismo_edificacion": 291
     },
     "37549": {
-      "sismo_edificacion": 291
+      "sismo_edificacion": 223
     },
     "37550": {
       "sismo_edificacion": 291
@@ -361848,7 +361848,7 @@
       "sismo_edificacion": 484
     },
     "46077": {
-      "sismo_edificacion": 468
+      "sismo_edificacion": 484
     },
     "46078": {
       "sismo_edificacion": 468
@@ -361920,7 +361920,7 @@
       "sismo_edificacion": 596
     },
     "46126": {
-      "sismo_edificacion": 528
+      "sismo_edificacion": 613
     },
     "46127": {
       "sismo_edificacion": 528
@@ -361932,7 +361932,7 @@
       "sismo_edificacion": 565
     },
     "46131": {
-      "sismo_edificacion": 580
+      "sismo_edificacion": 579
     },
     "46132": {
       "sismo_edificacion": 702
@@ -361950,7 +361950,7 @@
       "sismo_edificacion": 670
     },
     "46145": {
-      "sismo_edificacion": 663
+      "sismo_edificacion": 670
     },
     "46146": {
       "sismo_edificacion": 670
@@ -361959,7 +361959,7 @@
       "sismo_edificacion": 565
     },
     "46149": {
-      "sismo_edificacion": 538
+      "sismo_edificacion": 565
     },
     "46151": {
       "sismo_edificacion": 664
@@ -362037,7 +362037,7 @@
       "sismo_edificacion": 544
     },
     "46235": {
-      "sismo_edificacion": 663
+      "sismo_edificacion": 670
     },
     "46236": {
       "sismo_edificacion": 670
@@ -362049,25 +362049,25 @@
       "sismo_edificacion": 663
     },
     "46239": {
-      "sismo_edificacion": 712
+      "sismo_edificacion": 730
     },
     "46242": {
       "sismo_edificacion": 712
     },
     "46243": {
-      "sismo_edificacion": 719
+      "sismo_edificacion": 712
     },
     "46244": {
       "sismo_edificacion": 712
     },
     "46245": {
-      "sismo_edificacion": 730
+      "sismo_edificacion": 712
     },
     "46249": {
       "sismo_edificacion": 652
     },
     "46256": {
-      "sismo_edificacion": 597
+      "sismo_edificacion": 538
     },
     "46263": {
       "sismo_edificacion": 472
@@ -362088,7 +362088,7 @@
       "sismo_edificacion": 579
     },
     "46270": {
-      "sismo_edificacion": 555
+      "sismo_edificacion": 579
     },
     "46271": {
       "sismo_edificacion": 489
@@ -362142,13 +362142,13 @@
       "sismo_edificacion": 670
     },
     "46294": {
-      "sismo_edificacion": 663
+      "sismo_edificacion": 670
     },
     "46295": {
-      "sismo_edificacion": 538
+      "sismo_edificacion": 597
     },
     "46296": {
-      "sismo_edificacion": 538
+      "sismo_edificacion": 565
     },
     "46297": {
       "sismo_edificacion": 538
@@ -362175,7 +362175,7 @@
       "sismo_edificacion": 548
     },
     "46563": {
-      "sismo_edificacion": 557
+      "sismo_edificacion": 548
     },
     "46569": {
       "sismo_edificacion": 548
@@ -362205,7 +362205,7 @@
       "sismo_edificacion": 488
     },
     "46809": {
-      "sismo_edificacion": 440
+      "sismo_edificacion": 452
     },
     "48122": {
       "sismo_edificacion": 705
@@ -362310,7 +362310,7 @@
       "sismo_edificacion": 61
     },
     "48453": {
-      "sismo_edificacion": 61
+      "sismo_edificacion": 62
     },
     "48454": {
       "sismo_edificacion": 61
@@ -362364,7 +362364,7 @@
       "sismo_edificacion": 29
     },
     "48492": {
-      "sismo_edificacion": 29
+      "sismo_edificacion": 23
     },
     "48493": {
       "sismo_edificacion": 23
@@ -362391,7 +362391,7 @@
       "sismo_edificacion": 804
     },
     "51162": {
-      "sismo_edificacion": 807
+      "sismo_edificacion": 803
     },
     "51163": {
       "sismo_edificacion": 803
@@ -362421,7 +362421,7 @@
       "sismo_edificacion": 514
     },
     "55405": {
-      "sismo_edificacion": 654
+      "sismo_edificacion": 609
     },
     "55406": {
       "sismo_edificacion": 622
@@ -362466,10 +362466,10 @@
       "sismo_edificacion": 938
     },
     "56050": {
-      "sismo_edificacion": 954
+      "sismo_edificacion": 953
     },
     "56054": {
-      "sismo_edificacion": 954
+      "sismo_edificacion": 953
     },
     "56062": {
       "sismo_edificacion": 931
@@ -362586,7 +362586,7 @@
       "sismo_edificacion": 980
     },
     "65594": {
-      "sismo_edificacion": 977
+      "sismo_edificacion": 980
     },
     "65601": {
       "sismo_edificacion": 997
@@ -362622,7 +362622,7 @@
       "sismo_edificacion": 987
     },
     "65629": {
-      "sismo_edificacion": 997
+      "sismo_edificacion": 987
     },
     "65630": {
       "sismo_edificacion": 987
@@ -362685,7 +362685,7 @@
       "sismo_edificacion": 1516
     },
     "66454": {
-      "sismo_edificacion": 1308
+      "sismo_edificacion": 1415
     },
     "66476": {
       "sismo_edificacion": 1295
@@ -362961,7 +362961,7 @@
       "sismo_edificacion": 1331
     },
     "67507": {
-      "sismo_edificacion": 1344
+      "sismo_edificacion": 1352
     },
     "67509": {
       "sismo_edificacion": 1260
@@ -362973,7 +362973,7 @@
       "sismo_edificacion": 1260
     },
     "67512": {
-      "sismo_edificacion": 1300
+      "sismo_edificacion": 1260
     },
     "67518": {
       "sismo_edificacion": 1331
@@ -363015,7 +363015,7 @@
       "sismo_edificacion": 1260
     },
     "67571": {
-      "sismo_edificacion": 1305
+      "sismo_edificacion": 1260
     },
     "67572": {
       "sismo_edificacion": 1260
@@ -363357,7 +363357,7 @@
       "sismo_edificacion": 1707
     },
     "68710": {
-      "sismo_edificacion": 1902
+      "sismo_edificacion": 1919
     },
     "68711": {
       "sismo_edificacion": 1919
@@ -363453,7 +363453,7 @@
       "sismo_edificacion": 1683
     },
     "69049": {
-      "sismo_edificacion": 1683
+      "sismo_edificacion": 1680
     },
     "69050": {
       "sismo_edificacion": 1683
@@ -363510,7 +363510,7 @@
       "sismo_edificacion": 1691
     },
     "69179": {
-      "sismo_edificacion": 1691
+      "sismo_edificacion": 1680
     },
     "69204": {
       "sismo_edificacion": 1612
@@ -363699,7 +363699,7 @@
       "sismo_edificacion": 1695
     },
     "70160": {
-      "sismo_edificacion": 1695
+      "sismo_edificacion": 1686
     },
     "70161": {
       "sismo_edificacion": 1695
@@ -363711,7 +363711,7 @@
       "sismo_edificacion": 1601
     },
     "70170": {
-      "sismo_edificacion": 1603
+      "sismo_edificacion": 1601
     },
     "70172": {
       "sismo_edificacion": 1612
@@ -363900,7 +363900,7 @@
       "sismo_edificacion": 1612
     },
     "70336": {
-      "sismo_edificacion": 1603
+      "sismo_edificacion": 1708
     },
     "70338": {
       "sismo_edificacion": 1603
@@ -363960,7 +363960,7 @@
       "sismo_edificacion": 1647
     },
     "70379": {
-      "sismo_edificacion": 1632
+      "sismo_edificacion": 1633
     },
     "70380": {
       "sismo_edificacion": 1632
@@ -363984,7 +363984,7 @@
       "sismo_edificacion": 1607
     },
     "70391": {
-      "sismo_edificacion": 1805
+      "sismo_edificacion": 1607
     },
     "70393": {
       "sismo_edificacion": 1611
@@ -364062,13 +364062,13 @@
       "sismo_edificacion": 1812
     },
     "70484": {
-      "sismo_edificacion": 1607
+      "sismo_edificacion": 1805
     },
     "70485": {
       "sismo_edificacion": 1805
     },
     "70486": {
-      "sismo_edificacion": 1670
+      "sismo_edificacion": 1805
     },
     "70488": {
       "sismo_edificacion": 1805
@@ -364110,7 +364110,7 @@
       "sismo_edificacion": 1803
     },
     "70540": {
-      "sismo_edificacion": 1615
+      "sismo_edificacion": 1619
     },
     "70541": {
       "sismo_edificacion": 1638
@@ -364164,13 +364164,13 @@
       "sismo_edificacion": 1805
     },
     "70589": {
-      "sismo_edificacion": 1619
+      "sismo_edificacion": 1615
     },
     "70590": {
       "sismo_edificacion": 1619
     },
     "70591": {
-      "sismo_edificacion": 1619
+      "sismo_edificacion": 1756
     },
     "70592": {
       "sismo_edificacion": 1805
@@ -364179,7 +364179,7 @@
       "sismo_edificacion": 1803
     },
     "70594": {
-      "sismo_edificacion": 1805
+      "sismo_edificacion": 1803
     },
     "70597": {
       "sismo_edificacion": 1805
@@ -364275,7 +364275,7 @@
       "sismo_edificacion": 1756
     },
     "70683": {
-      "sismo_edificacion": 1619
+      "sismo_edificacion": 1756
     },
     "70684": {
       "sismo_edificacion": 1812
@@ -364314,7 +364314,7 @@
       "sismo_edificacion": 1803
     },
     "70751": {
-      "sismo_edificacion": 1611
+      "sismo_edificacion": 1617
     },
     "70756": {
       "sismo_edificacion": 1617
@@ -364413,7 +364413,7 @@
       "sismo_edificacion": 1299
     },
     "71065": {
-      "sismo_edificacion": 1299
+      "sismo_edificacion": 1291
     },
     "71066": {
       "sismo_edificacion": 1299
@@ -364440,7 +364440,7 @@
       "sismo_edificacion": 1277
     },
     "71101": {
-      "sismo_edificacion": 1299
+      "sismo_edificacion": 1291
     },
     "71114": {
       "sismo_edificacion": 1403
@@ -364722,13 +364722,13 @@
       "sismo_edificacion": 1338
     },
     "72446": {
-      "sismo_edificacion": 1485
+      "sismo_edificacion": 1493
     },
     "72456": {
       "sismo_edificacion": 1461
     },
     "72459": {
-      "sismo_edificacion": 1455
+      "sismo_edificacion": 1496
     },
     "72470": {
       "sismo_edificacion": 1456
@@ -364737,7 +364737,7 @@
       "sismo_edificacion": 1456
     },
     "72472": {
-      "sismo_edificacion": 1486
+      "sismo_edificacion": 1485
     },
     "72493": {
       "sismo_edificacion": 1567
@@ -364923,7 +364923,7 @@
       "sismo_edificacion": 770
     },
     "73541": {
-      "sismo_edificacion": 644
+      "sismo_edificacion": 693
     },
     "73542": {
       "sismo_edificacion": 693
@@ -364944,7 +364944,7 @@
       "sismo_edificacion": 770
     },
     "73556": {
-      "sismo_edificacion": 710
+      "sismo_edificacion": 751
     },
     "73557": {
       "sismo_edificacion": 710
@@ -364980,13 +364980,13 @@
       "sismo_edificacion": 776
     },
     "73606": {
-      "sismo_edificacion": 784
+      "sismo_edificacion": 774
     },
     "73607": {
       "sismo_edificacion": 770
     },
     "73608": {
-      "sismo_edificacion": 774
+      "sismo_edificacion": 762
     },
     "73609": {
       "sismo_edificacion": 776
@@ -365061,7 +365061,7 @@
       "sismo_edificacion": 726
     },
     "73700": {
-      "sismo_edificacion": 755
+      "sismo_edificacion": 740
     },
     "73701": {
       "sismo_edificacion": 711
@@ -365088,7 +365088,7 @@
       "sismo_edificacion": 690
     },
     "73714": {
-      "sismo_edificacion": 654
+      "sismo_edificacion": 622
     },
     "73715": {
       "sismo_edificacion": 622
@@ -365145,7 +365145,7 @@
       "sismo_edificacion": 495
     },
     "74934": {
-      "sismo_edificacion": 475
+      "sismo_edificacion": 470
     },
     "74943": {
       "sismo_edificacion": 495
@@ -365601,7 +365601,7 @@
       "sismo_edificacion": 750
     },
     "75691": {
-      "sismo_edificacion": 750
+      "sismo_edificacion": 747
     },
     "75692": {
       "sismo_edificacion": 750
@@ -365799,7 +365799,7 @@
       "sismo_edificacion": 353
     },
     "76204": {
-      "sismo_edificacion": 371
+      "sismo_edificacion": 392
     },
     "76207": {
       "sismo_edificacion": 392
@@ -366252,10 +366252,10 @@
       "sismo_edificacion": 1838
     },
     "79192": {
-      "sismo_edificacion": 1367
+      "sismo_edificacion": 1370
     },
     "79193": {
-      "sismo_edificacion": 1367
+      "sismo_edificacion": 1370
     },
     "79194": {
       "sismo_edificacion": 1370
@@ -366279,7 +366279,7 @@
       "sismo_edificacion": 723
     },
     "79225": {
-      "sismo_edificacion": 723
+      "sismo_edificacion": 764
     },
     "80525": {
       "sismo_edificacion": 509
@@ -366312,7 +366312,7 @@
       "sismo_edificacion": 337
     },
     "80698": {
-      "sismo_edificacion": 337
+      "sismo_edificacion": 341
     },
     "80700": {
       "sismo_edificacion": 337
@@ -366381,7 +366381,7 @@
       "sismo_edificacion": 904
     },
     "81338": {
-      "sismo_edificacion": 888
+      "sismo_edificacion": 904
     },
     "81339": {
       "sismo_edificacion": 904
@@ -366399,7 +366399,7 @@
       "sismo_edificacion": 905
     },
     "81344": {
-      "sismo_edificacion": 911
+      "sismo_edificacion": 910
     },
     "81348": {
       "sismo_edificacion": 928
@@ -366420,16 +366420,16 @@
       "sismo_edificacion": 904
     },
     "81358": {
-      "sismo_edificacion": 884
+      "sismo_edificacion": 905
     },
     "81359": {
-      "sismo_edificacion": 905
+      "sismo_edificacion": 904
     },
     "81360": {
       "sismo_edificacion": 905
     },
     "81361": {
-      "sismo_edificacion": 904
+      "sismo_edificacion": 905
     },
     "81362": {
       "sismo_edificacion": 904
@@ -366588,7 +366588,7 @@
       "sismo_edificacion": 160
     },
     "82405": {
-      "sismo_edificacion": 160
+      "sismo_edificacion": 189
     },
     "82406": {
       "sismo_edificacion": 189
@@ -367137,7 +367137,7 @@
       "sismo_edificacion": 1731
     },
     "85119": {
-      "sismo_edificacion": 1848
+      "sismo_edificacion": 1730
     },
     "85120": {
       "sismo_edificacion": 1848
@@ -367248,7 +367248,7 @@
       "sismo_edificacion": 1803
     },
     "85227": {
-      "sismo_edificacion": 1753
+      "sismo_edificacion": 1803
     },
     "85228": {
       "sismo_edificacion": 1803
@@ -367257,7 +367257,7 @@
       "sismo_edificacion": 1803
     },
     "85230": {
-      "sismo_edificacion": 1803
+      "sismo_edificacion": 1753
     },
     "85231": {
       "sismo_edificacion": 1753
@@ -367266,7 +367266,7 @@
       "sismo_edificacion": 1803
     },
     "85233": {
-      "sismo_edificacion": 1753
+      "sismo_edificacion": 1803
     },
     "85234": {
       "sismo_edificacion": 1803
@@ -367347,7 +367347,7 @@
       "sismo_edificacion": 646
     },
     "85370": {
-      "sismo_edificacion": 649
+      "sismo_edificacion": 654
     },
     "85371": {
       "sismo_edificacion": 622
@@ -367398,7 +367398,7 @@
       "sismo_edificacion": 505
     },
     "85592": {
-      "sismo_edificacion": 494
+      "sismo_edificacion": 505
     },
     "85593": {
       "sismo_edificacion": 505
@@ -367416,7 +367416,7 @@
       "sismo_edificacion": 511
     },
     "85604": {
-      "sismo_edificacion": 511
+      "sismo_edificacion": 543
     },
     "85605": {
       "sismo_edificacion": 511
@@ -367524,7 +367524,7 @@
       "sismo_edificacion": 1640
     },
     "86317": {
-      "sismo_edificacion": 1611
+      "sismo_edificacion": 1620
     },
     "86318": {
       "sismo_edificacion": 1611
@@ -367626,7 +367626,7 @@
       "sismo_edificacion": 587
     },
     "87223": {
-      "sismo_edificacion": 587
+      "sismo_edificacion": 568
     },
     "87956": {
       "sismo_edificacion": 1612
@@ -367797,7 +367797,7 @@
       "sismo_edificacion": 1612
     },
     "88167": {
-      "sismo_edificacion": 1803
+      "sismo_edificacion": 1754
     },
     "88168": {
       "sismo_edificacion": 1803
@@ -367821,7 +367821,7 @@
       "sismo_edificacion": 1799
     },
     "88175": {
-      "sismo_edificacion": 1761
+      "sismo_edificacion": 1760
     },
     "88176": {
       "sismo_edificacion": 1760
@@ -367833,7 +367833,7 @@
       "sismo_edificacion": 1799
     },
     "88180": {
-      "sismo_edificacion": 1760
+      "sismo_edificacion": 1799
     },
     "88181": {
       "sismo_edificacion": 1799
@@ -368073,7 +368073,7 @@
       "sismo_edificacion": 1653
     },
     "89496": {
-      "sismo_edificacion": 1689
+      "sismo_edificacion": 1653
     },
     "89497": {
       "sismo_edificacion": 1612
@@ -368124,7 +368124,7 @@
       "sismo_edificacion": 1816
     },
     "90154": {
-      "sismo_edificacion": 422
+      "sismo_edificacion": 452
     },
     "90155": {
       "sismo_edificacion": 422
@@ -368217,7 +368217,7 @@
       "sismo_edificacion": 299
     },
     "90776": {
-      "sismo_edificacion": 299
+      "sismo_edificacion": 277
     },
     "90777": {
       "sismo_edificacion": 299
@@ -368331,10 +368331,10 @@
       "sismo_edificacion": 211
     },
     "91341": {
-      "sismo_edificacion": 211
+      "sismo_edificacion": 207
     },
     "91342": {
-      "sismo_edificacion": 207
+      "sismo_edificacion": 215
     },
     "91344": {
       "sismo_edificacion": 204
@@ -368682,7 +368682,7 @@
       "sismo_edificacion": 1830
     },
     "92670": {
-      "sismo_edificacion": 1829
+      "sismo_edificacion": 1830
     },
     "92671": {
       "sismo_edificacion": 1830
@@ -368727,7 +368727,7 @@
       "sismo_edificacion": 544
     },
     "92895": {
-      "sismo_edificacion": 555
+      "sismo_edificacion": 579
     },
     "92897": {
       "sismo_edificacion": 587
@@ -368766,7 +368766,7 @@
       "sismo_edificacion": 1803
     },
     "93204": {
-      "sismo_edificacion": 1760
+      "sismo_edificacion": 1761
     },
     "93205": {
       "sismo_edificacion": 1761
@@ -368796,7 +368796,7 @@
       "sismo_edificacion": 1612
     },
     "93257": {
-      "sismo_edificacion": 997
+      "sismo_edificacion": 987
     },
     "93259": {
       "sismo_edificacion": 997
@@ -368838,7 +368838,7 @@
       "sismo_edificacion": 905
     },
     "93670": {
-      "sismo_edificacion": 884
+      "sismo_edificacion": 905
     },
     "93671": {
       "sismo_edificacion": 905
@@ -368847,7 +368847,7 @@
       "sismo_edificacion": 904
     },
     "93675": {
-      "sismo_edificacion": 904
+      "sismo_edificacion": 888
     },
     "93677": {
       "sismo_edificacion": 887
@@ -368970,10 +368970,10 @@
       "sismo_edificacion": 1695
     },
     "94002": {
-      "sismo_edificacion": 1695
+      "sismo_edificacion": 1686
     },
     "94003": {
-      "sismo_edificacion": 1686
+      "sismo_edificacion": 1695
     },
     "94107": {
       "sismo_edificacion": 405
@@ -369147,7 +369147,7 @@
       "sismo_edificacion": 1612
     },
     "94266": {
-      "sismo_edificacion": 1830
+      "sismo_edificacion": 1829
     },
     "94267": {
       "sismo_edificacion": 1829
@@ -369282,7 +369282,7 @@
       "sismo_edificacion": 762
     },
     "96754": {
-      "sismo_edificacion": 762
+      "sismo_edificacion": 526
     },
     "96755": {
       "sismo_edificacion": 526
@@ -369870,7 +369870,7 @@
       "sismo_edificacion": 763
     },
     "99498": {
-      "sismo_edificacion": 790
+      "sismo_edificacion": 763
     },
     "99499": {
       "sismo_edificacion": 763
@@ -370044,7 +370044,7 @@
       "sismo_edificacion": 538
     },
     "101140": {
-      "sismo_edificacion": 744
+      "sismo_edificacion": 751
     },
     "101141": {
       "sismo_edificacion": 727
@@ -370074,7 +370074,7 @@
       "sismo_edificacion": 732
     },
     "101365": {
-      "sismo_edificacion": 751
+      "sismo_edificacion": 744
     },
     "101366": {
       "sismo_edificacion": 751
@@ -370209,7 +370209,7 @@
       "sismo_edificacion": 1805
     },
     "102282": {
-      "sismo_edificacion": 884
+      "sismo_edificacion": 862
     },
     "102283": {
       "sismo_edificacion": 585
@@ -370452,7 +370452,7 @@
       "sismo_edificacion": 543
     },
     "103644": {
-      "sismo_edificacion": 1045
+      "sismo_edificacion": 1040
     },
     "103647": {
       "sismo_edificacion": 1045
@@ -370479,7 +370479,7 @@
       "sismo_edificacion": 1612
     },
     "103810": {
-      "sismo_edificacion": 1803
+      "sismo_edificacion": 1611
     },
     "103811": {
       "sismo_edificacion": 1803
@@ -370590,7 +370590,7 @@
       "sismo_edificacion": 1611
     },
     "103851": {
-      "sismo_edificacion": 1611
+      "sismo_edificacion": 1803
     },
     "103852": {
       "sismo_edificacion": 1670
@@ -370620,7 +370620,7 @@
       "sismo_edificacion": 1611
     },
     "103924": {
-      "sismo_edificacion": 1912
+      "sismo_edificacion": 1919
     },
     "103925": {
       "sismo_edificacion": 1912
@@ -370629,7 +370629,7 @@
       "sismo_edificacion": 1912
     },
     "103927": {
-      "sismo_edificacion": 1919
+      "sismo_edificacion": 1912
     },
     "104081": {
       "sismo_edificacion": 1871
@@ -370740,7 +370740,7 @@
       "sismo_edificacion": 1252
     },
     "104248": {
-      "sismo_edificacion": 1252
+      "sismo_edificacion": 1291
     },
     "104249": {
       "sismo_edificacion": 1252
@@ -371019,16 +371019,16 @@
       "sismo_edificacion": 547
     },
     "105841": {
-      "sismo_edificacion": 503
+      "sismo_edificacion": 493
     },
     "105843": {
       "sismo_edificacion": 1947
     },
     "105924": {
-      "sismo_edificacion": 1007
+      "sismo_edificacion": 975
     },
     "105954": {
-      "sismo_edificacion": 685
+      "sismo_edificacion": 758
     },
     "105955": {
       "sismo_edificacion": 758
@@ -371247,7 +371247,7 @@
       "sismo_edificacion": 1806
     },
     "106968": {
-      "sismo_edificacion": 1805
+      "sismo_edificacion": 1806
     },
     "106969": {
       "sismo_edificacion": 1670
@@ -371517,16 +371517,16 @@
       "sismo_edificacion": 526
     },
     "112872": {
-      "sismo_edificacion": 750
+      "sismo_edificacion": 747
     },
     "112873": {
       "sismo_edificacion": 750
     },
     "112874": {
-      "sismo_edificacion": 747
+      "sismo_edificacion": 750
     },
     "112875": {
-      "sismo_edificacion": 747
+      "sismo_edificacion": 750
     },
     "112876": {
       "sismo_edificacion": 750
@@ -371589,7 +371589,7 @@
       "sismo_edificacion": 938
     },
     "113209": {
-      "sismo_edificacion": 941
+      "sismo_edificacion": 949
     },
     "113210": {
       "sismo_edificacion": 941
@@ -371796,7 +371796,7 @@
       "sismo_edificacion": 1462
     },
     "116418": {
-      "sismo_edificacion": 478
+      "sismo_edificacion": 529
     },
     "116422": {
       "sismo_edificacion": 478
@@ -372000,7 +372000,7 @@
       "sismo_edificacion": 422
     },
     "119154": {
-      "sismo_edificacion": 422
+      "sismo_edificacion": 409
     },
     "119155": {
       "sismo_edificacion": 409
@@ -372009,7 +372009,7 @@
       "sismo_edificacion": 409
     },
     "119157": {
-      "sismo_edificacion": 422
+      "sismo_edificacion": 409
     },
     "119180": {
       "sismo_edificacion": 1612
@@ -372042,7 +372042,7 @@
       "sismo_edificacion": 1803
     },
     "119356": {
-      "sismo_edificacion": 1805
+      "sismo_edificacion": 1803
     },
     "119357": {
       "sismo_edificacion": 1803
@@ -372051,13 +372051,13 @@
       "sismo_edificacion": 1803
     },
     "119359": {
-      "sismo_edificacion": 1805
-    },
-    "119360": {
       "sismo_edificacion": 1803
     },
+    "119360": {
+      "sismo_edificacion": 1805
+    },
     "119361": {
-      "sismo_edificacion": 1636
+      "sismo_edificacion": 1805
     },
     "119364": {
       "sismo_edificacion": 1625
@@ -372192,7 +372192,7 @@
       "sismo_edificacion": 571
     },
     "120291": {
-      "sismo_edificacion": 618
+      "sismo_edificacion": 571
     },
     "120350": {
       "sismo_edificacion": 884
@@ -372201,7 +372201,7 @@
       "sismo_edificacion": 884
     },
     "120352": {
-      "sismo_edificacion": 905
+      "sismo_edificacion": 884
     },
     "120486": {
       "sismo_edificacion": 1521
@@ -372282,7 +372282,7 @@
       "sismo_edificacion": 293
     },
     "121790": {
-      "sismo_edificacion": 1299
+      "sismo_edificacion": 1291
     },
     "123449": {
       "sismo_edificacion": 256
@@ -372303,7 +372303,7 @@
       "sismo_edificacion": 703
     },
     "124269": {
-      "sismo_edificacion": 703
+      "sismo_edificacion": 709
     },
     "124270": {
       "sismo_edificacion": 709
@@ -372318,7 +372318,7 @@
       "sismo_edificacion": 359
     },
     "124378": {
-      "sismo_edificacion": 872
+      "sismo_edificacion": 882
     },
     "124379": {
       "sismo_edificacion": 882
@@ -372426,7 +372426,7 @@
       "sismo_edificacion": 379
     },
     "125262": {
-      "sismo_edificacion": 6
+      "sismo_edificacion": 41
     },
     "125567": {
       "sismo_edificacion": 301
@@ -372465,7 +372465,7 @@
       "sismo_edificacion": 1803
     },
     "126010": {
-      "sismo_edificacion": 1803
+      "sismo_edificacion": 1754
     },
     "126011": {
       "sismo_edificacion": 1612
@@ -372528,7 +372528,7 @@
       "sismo_edificacion": 758
     },
     "126357": {
-      "sismo_edificacion": 758
+      "sismo_edificacion": 685
     },
     "126358": {
       "sismo_edificacion": 695

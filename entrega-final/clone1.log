@@ -5659,3 +5659,80 @@ Dual crossover.
 
 Primal simplex solved model.
 
+
+Log for '/tmp/a6555b6f009a4fc687db3651ec04f8a1-pulp.lp' Clone_1 (V22.2.0.0) Thu Dec  3 16:52:30 2026
+
+Tried aggregator 1 time.
+LP Presolve eliminated 61 rows and 2442 columns.
+Aggregator did 2621 substitutions.
+Reduced LP has 5318 rows, 13280 columns, and 39840 nonzeros.
+Presolve time = 0.03 sec. (66.54 ticks)
+Parallel mode: using up to 4 threads for barrier.
+Number of nonzeros in lower triangle of A*A' = 13111
+Using Approximate Minimum Degree ordering
+Total time for automatic ordering = 0.00 sec. (1.58 ticks)
+Summary statistics for Cholesky factor:
+  Threads                   = 4
+  Rows in Factor            = 5318
+  Integer space required    = 9808
+  Total non-zeros in factor = 60956
+  Total FP ops to factor    = 846338
+ Itn      Primal Obj        Dual Obj  Prim Inf Upper Inf  Dual Inf Inf Ratio
+   0   1.9545000e+02  -1.3280000e+04  1.68e+03  1.33e+04  1.00e+00  1.00e+00
+   1   1.6589478e+02  -4.3119753e+03  1.44e+03  1.14e+04  3.24e-01  1.64e+00
+   2   7.7575444e+01  -1.2799109e+03  6.84e+02  5.40e+03  9.61e-02  5.35e+00
+   3   1.7462360e+01  -5.9303413e+02  1.96e+02  1.55e+03  4.42e-02  1.65e+01
+   4   5.3028353e+00  -2.8191298e+02  5.39e+01  4.26e+02  2.11e-02  3.78e+01
+   5   2.0908302e+00  -1.7218545e+02  1.72e+01  1.36e+02  1.29e-02  6.87e+01
+   6   7.0723988e-01  -4.1394828e+01  3.62e+00  2.86e+01  3.12e-03  3.61e+02
+   7   3.7381044e-01  -1.6587354e+01  1.37e+00  1.08e+01  1.26e-03  9.85e+02
+   8   1.1525775e-01  -2.4107908e+00  3.00e-01  2.37e+00  1.85e-04  6.85e+03
+   9   1.9437149e-02  -2.4272852e-01  4.69e-02  3.71e-01  1.88e-05  7.04e+04
+  10   2.4714324e-05  -6.5145564e-04  4.29e-05  3.39e-04  5.09e-08  2.62e+07
+  11   4.4500606e-09  -9.5845376e-08  6.21e-09  4.90e-08  9.12e-12  2.27e+11
+  12   5.8484470e-13  -1.2620643e-11  5.11e-12  6.15e-12  1.43e-12  1.88e+15
+  13   1.9965882e-14  -1.9298743e-13  4.92e-12  6.22e-13  8.69e-13  3.19e+17
+Barrier time = 0.06 sec. (54.04 ticks)
+
+Log for '/tmp/a6555b6f009a4fc687db3651ec04f8a1-pulp.lp' Clone_1 (V22.2.0.0) Thu Dec  3 16:52:30 2026
+
+
+Primal crossover.
+  Primal:  Fixing 7373 variables.
+     7372 PMoves:  Infeasibility  2.19813751e-13  Objective  0.00000000e+00
+     6231 PMoves:  Infeasibility  2.58410915e-06  Objective  0.00000000e+00
+     5424 PMoves:  Infeasibility  2.58410879e-06  Objective  0.00000000e+00
+Parallel mode: deterministic, using up to 4 threads for concurrent optimization:
+ * Starting dual Simplex on 1 thread...
+ * Starting primal Simplex on 1 thread...
+
+Dual crossover.
+  Dual:  Fixing 345 variables.
+     4851 PMoves:  Infeasibility  4.59590961e-06  Objective  0.00000000e+00
+      344 DMoves:  Infeasibility  4.84057239e-13  Objective  0.00000000e+00
+        0 DMoves:  Infeasibility  0.00000000e+00  Objective  2.77555756e-17
+  Dual:  Pushed 4, exchanged 341.
+     4227 PMoves:  Infeasibility  5.00723875e-06  Objective  0.00000000e+00
+  Primal:  Fixing 7188 variables.
+     7187 PMoves:  Infeasibility  3.77815400e-13  Objective  0.00000000e+00
+     6558 PMoves:  Infeasibility  3.57502980e-06  Objective  0.00000000e+00
+     3706 PMoves:  Infeasibility  5.00723870e-06  Objective  0.00000000e+00
+     6157 PMoves:  Infeasibility  3.57502980e-06  Objective  0.00000000e+00
+     2938 PMoves:  Infeasibility  4.99200564e-06  Objective  0.00000000e+00
+     5538 PMoves:  Infeasibility  3.57502974e-06  Objective  0.00000000e+00
+     2465 PMoves:  Infeasibility  4.99200563e-06  Objective  0.00000000e+00
+     4846 PMoves:  Infeasibility  6.26819202e-06  Objective  0.00000000e+00
+     2080 PMoves:  Infeasibility  4.99200561e-06  Objective  0.00000000e+00
+     4381 PMoves:  Infeasibility  6.26819202e-06  Objective  0.00000000e+00
+     1383 PMoves:  Infeasibility  4.99200559e-06  Objective  0.00000000e+00
+     4109 PMoves:  Infeasibility  6.26819200e-06  Objective  0.00000000e+00
+      897 PMoves:  Infeasibility  4.27732242e-06  Objective  0.00000000e+00
+     3661 PMoves:  Infeasibility  6.26819199e-06  Objective  0.00000000e+00
+       53 PMoves:  Infeasibility  1.55449719e-06  Objective  0.00000000e+00
+        0 PMoves:  Infeasibility  1.04690562e-14  Objective  0.00000000e+00
+  Primal:  Pushed 4631, exchanged 2742.
+     2932 PMoves:  Infeasibility  9.65976728e-06  Objective  0.00000000e+00
+  Dual:  Fixing 180 variables.
+
+Dual simplex solved model.
+

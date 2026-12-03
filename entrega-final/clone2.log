@@ -2492,3 +2492,25 @@ Removing perturbation.
 
 Primal simplex solved model.
 
+
+Log for '/tmp/a6555b6f009a4fc687db3651ec04f8a1-pulp.lp' Clone_2 (V22.2.0.0) Thu Dec  3 16:52:30 2026
+
+Tried aggregator 1 time.
+LP Presolve eliminated 61 rows and 2442 columns.
+Aggregator did 2621 substitutions.
+Reduced LP has 5318 rows, 13280 columns, and 39840 nonzeros.
+Presolve time = 0.10 sec. (64.73 ticks)
+
+Iteration log . . .
+Iteration:     1    Scaled infeas =             2.000000
+Iteration:   468    Scaled infeas =             2.000000
+Perturbation started.
+Switched to devex.
+Iteration:   601    Scaled infeas =             2.000000
+Iteration:   958    Scaled infeas =             2.000000
+Iteration:  1026    Objective     =             0.000000
+Iteration:  1212    Objective     =            -0.000006
+Removing perturbation.
+
+Dual simplex solved model.
+
